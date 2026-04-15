@@ -1,28 +1,17 @@
 import React from "react";
-import { ShieldCheck, ArrowRight, Activity, Shield, Lock, Fingerprint, ChevronRight, Mail } from "lucide-react";
+import { ArrowRight, Activity, Shield, Lock, Fingerprint, ChevronRight, Mail } from "lucide-react";
+import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 
 export function VariantB() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-slate-50">
-            <ShieldCheck className="h-5 w-5 text-cyan-500" />
-            <span className="font-semibold tracking-tight">Chainproof</span>
-          </div>
-          
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <a href="#home" className="text-slate-50 hover:text-cyan-400 transition-colors">Home</a>
-            <a href="#lines-of-business" className="hover:text-cyan-400 transition-colors">Lines of Business</a>
-            <a href="#careers" className="hover:text-cyan-400 transition-colors">Careers</a>
-          </div>
-
-          <button className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-semibold px-4 py-2 rounded transition-colors flex items-center gap-2">
-            Get in touch <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </nav>
+      <ChainproofNav
+        bgClass="bg-slate-950/80"
+        borderClass="border-slate-800"
+        linkClass="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors"
+        ctaClass="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded border-0 text-sm px-5 py-2"
+        logoAccentClass="text-cyan-500"
+      />
 
       <main>
         {/* Hero Section */}
@@ -230,25 +219,13 @@ export function VariantB() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="py-12 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2 text-slate-500">
-            <ShieldCheck className="h-5 w-5" />
-            <span className="font-semibold tracking-tight text-slate-300">Chainproof</span>
-          </div>
-          
-          <div className="flex items-center gap-6 text-sm text-slate-500">
-            <a href="#" className="hover:text-slate-300 transition-colors">Terms</a>
-            <a href="#" className="hover:text-slate-300 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-slate-300 transition-colors">Security</a>
-          </div>
-          
-          <div className="text-sm text-slate-600">
-            © {new Date().getFullYear()} Chainproof Inc. All rights reserved.
-          </div>
-        </div>
-      </footer>
+      <ChainproofFooter
+        bgClass="bg-slate-950"
+        borderClass="border-slate-800"
+        textClass="text-slate-600"
+        linkClass="text-slate-500 hover:text-cyan-400 transition-colors"
+        logoClass="text-slate-600"
+      />
     </div>
   );
 }

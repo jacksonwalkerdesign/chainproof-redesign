@@ -1,7 +1,5 @@
 import React from "react";
 import { 
-  ShieldCheck, 
-  ArrowRight, 
   Building2, 
   Globe, 
   Shield, 
@@ -10,39 +8,17 @@ import {
   FileText, 
   Anchor,
   CheckCircle2,
-  Menu
+  ArrowRight,
+  ShieldCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 
 export function VariantA() {
   return (
     <div className="min-h-screen bg-[#0a0f1e] text-slate-50 font-sans selection:bg-blue-500/30">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-slate-800 bg-[#0a0f1e]/80 backdrop-blur-md">
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-8 h-8 text-blue-500" strokeWidth={2} />
-            <span className="text-xl font-bold tracking-tight uppercase">Chainproof</span>
-          </div>
-          
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-slate-300 uppercase">
-            <a href="#" className="hover:text-white transition-colors">Home</a>
-            <a href="#" className="hover:text-white transition-colors">Lines of Business</a>
-            <a href="#" className="hover:text-white transition-colors">Careers</a>
-          </div>
-
-          <div className="hidden md:block">
-            <Button variant="outline" className="border-slate-700 hover:bg-slate-800 text-white rounded-none uppercase tracking-wider text-xs px-6 py-5">
-              Get in touch
-            </Button>
-          </div>
-          
-          <button className="md:hidden text-slate-300 hover:text-white">
-            <Menu className="w-6 h-6" />
-          </button>
-        </div>
-      </nav>
+      <ChainproofNav />
 
       {/* Hero Section */}
       <section className="pt-32 pb-24 px-6 md:pt-48 md:pb-32 relative overflow-hidden">
@@ -272,29 +248,7 @@ export function VariantA() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-800 py-12 px-6 bg-[#0a0f1e]">
-        <div className="container mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-6 h-6 text-slate-500" />
-              <span className="text-lg font-bold tracking-tight uppercase text-slate-300">Chainproof</span>
-            </div>
-            
-            <div className="flex flex-wrap justify-center gap-8 text-sm font-medium tracking-wider text-slate-500 uppercase">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
-              <a href="#" className="hover:text-white transition-colors">Twitter</a>
-            </div>
-          </div>
-          
-          <div className="text-center md:text-left text-slate-600 text-sm">
-            <p>&copy; {new Date().getFullYear()} Chainproof Insurance Ltd. All rights reserved.</p>
-            <p className="mt-2 text-xs">Chainproof Insurance Ltd is regulated by the Bermuda Monetary Authority.</p>
-          </div>
-        </div>
-      </footer>
+      <ChainproofFooter />
     </div>
   );
 }
