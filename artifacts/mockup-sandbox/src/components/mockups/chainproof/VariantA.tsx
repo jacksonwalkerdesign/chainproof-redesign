@@ -207,6 +207,57 @@ export function VariantA() {
         </div>
       </section>
 
+      {/* Careers Section */}
+      <section id="careers" className="py-32 px-6 border-t border-slate-800">
+        <div className="container mx-auto">
+          <div className="mb-20">
+            <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-tight mb-6">Careers</h2>
+            <div className="w-20 h-1 bg-blue-500 mb-8" />
+            <p className="text-slate-400 text-lg font-light max-w-2xl">
+              Join the team building the institutional backbone of Web3 insurance. We are a small, expert team tackling a novel frontier.
+            </p>
+          </div>
+
+          <div className="space-y-px border border-slate-800">
+            {/* Job listing header */}
+            <div className="hidden md:grid grid-cols-12 gap-4 px-8 py-4 bg-slate-900/50 text-xs font-semibold tracking-widest uppercase text-slate-500">
+              <span className="col-span-5">Role</span>
+              <span className="col-span-3">Department</span>
+              <span className="col-span-2">Location</span>
+              <span className="col-span-2"></span>
+            </div>
+
+            {[
+              { title: "Quantitative Risk Analyst", dept: "Underwriting", location: "Remote / Bermuda" },
+              { title: "Smart Contract Auditor", dept: "Technical Risk", location: "Remote" },
+              { title: "Insurance Counsel", dept: "Legal & Compliance", location: "Bermuda" },
+              { title: "Business Development Lead", dept: "Commercial", location: "Remote / US" },
+              { title: "Blockchain Infrastructure Engineer", dept: "Engineering", location: "Remote" },
+            ].map((job, i) => (
+              <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-4 px-8 py-7 border-b border-slate-800 bg-[#0d1428]/30 hover:bg-[#0d1428]/80 transition-colors group cursor-pointer">
+                <div className="col-span-5">
+                  <h3 className="font-semibold text-white uppercase tracking-tight group-hover:text-blue-400 transition-colors">{job.title}</h3>
+                </div>
+                <div className="col-span-3 text-slate-400 text-sm font-light self-center">{job.dept}</div>
+                <div className="col-span-2 text-slate-400 text-sm font-light self-center">{job.location}</div>
+                <div className="col-span-2 self-center text-right">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider uppercase text-blue-500 group-hover:text-white transition-colors">
+                    Apply <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 text-slate-500 text-sm font-light">
+            Don't see your role? Reach out at{" "}
+            <a href="mailto:careers@chainproof.co" className="text-blue-400 hover:text-blue-300 transition-colors underline underline-offset-4">
+              careers@chainproof.co
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-32 px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-600/5" />
