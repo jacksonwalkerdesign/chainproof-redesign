@@ -4,5 +4,6 @@ export const modules: ModuleMap = {
   "./components/mockups/chainproof/VariantA.tsx": () => import("../components/mockups/chainproof/VariantA.tsx"),
   "./components/mockups/chainproof/VariantB.tsx": () => import("../components/mockups/chainproof/VariantB.tsx"),
   "./components/mockups/chainproof/VariantC.tsx": () => import("../components/mockups/chainproof/VariantC.tsx"),
-  "./components/mockups/chainproof/VariantD.tsx": () => import("../components/mockups/chainproof/VariantD.tsx")
+  "./components/mockups/chainproof/VariantD.tsx": () => import("../components/mockups/chainproof/VariantD.tsx"),
+  "./components/mockups/chainproof/VariantE.tsx": () => import("../components/mockups/chainproof/VariantE.tsx")
 };
