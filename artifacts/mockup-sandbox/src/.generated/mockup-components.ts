@@ -2,5 +2,6 @@
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/chainproof/VariantA.tsx": () => import("../components/mockups/chainproof/VariantA.tsx"),
-  "./components/mockups/chainproof/VariantB.tsx": () => import("../components/mockups/chainproof/VariantB.tsx")
+  "./components/mockups/chainproof/VariantB.tsx": () => import("../components/mockups/chainproof/VariantB.tsx"),
+  "./components/mockups/chainproof/VariantC.tsx": () => import("../components/mockups/chainproof/VariantC.tsx")
 };
