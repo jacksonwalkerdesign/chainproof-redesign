@@ -45,7 +45,7 @@ export function VariantA() {
             </h1>
             
             <p className="text-xl md:text-2xl text-slate-400 mb-12 max-w-2xl leading-relaxed font-light">
-              The world's first regulated smart contract insurer. Institutional-grade coverage for DeFi protocols, exchanges, and enterprises navigating the digital frontier.
+              Deposit insurance and institutional-grade coverage for DeFi protocols, exchanges, and enterprises — backed by a regulated insurer built for digital assets.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">

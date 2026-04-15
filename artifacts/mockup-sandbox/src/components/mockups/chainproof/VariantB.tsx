@@ -30,7 +30,7 @@ export function VariantB() {
             </h1>
             
             <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl leading-relaxed">
-              The world's first regulated smart contract insurer. Protecting DeFi protocols, exchanges, and enterprises against catastrophic risks.
+              Deposit insurance and institutional-grade coverage for DeFi protocols and exchanges — from a regulated insurer purpose-built for digital assets.
             </p>
             
             <div className="flex flex-wrap items-center gap-4 mb-16">
@@ -123,9 +123,9 @@ export function VariantB() {
                 <div className="h-10 w-10 rounded bg-slate-900 border border-slate-800 flex items-center justify-center">
                   <Shield className="h-5 w-5 text-cyan-500" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-50">First Mover Advantage</h3>
+                <h3 className="text-lg font-bold text-slate-50">Regulated Insurer</h3>
                 <p className="text-sm text-slate-400 leading-relaxed">
-                  The world's first and only regulated smart contract insurer, setting the benchmark for institutional DeFi protection.
+                  Licensed by the Bermuda Monetary Authority — delivering the legal certainty and institutional trust that digital asset coverage demands.
                 </p>
               </div>
               
