@@ -107,7 +107,7 @@ export function VariantD() {
             style={{
               fontFeatureSettings: "'kern' 1",
               textShadow:
-                "0 0 30px rgba(125,211,252,0.65), 0 0 80px rgba(125,211,252,0.3), 0 0 160px rgba(125,211,252,0.12)",
+                "0 0 60px rgba(125,211,252,0.12), 0 0 120px rgba(125,211,252,0.06)",
             }}
           >
             Insurance built for the onchain economy.
