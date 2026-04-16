@@ -6,9 +6,17 @@ import { ChainproofFooter } from "./_shared/ChainproofLayout";
 export function VariantC() {
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white/20">
-      {/* Floating Nav */}
+      {/* Floating Nav — Liquid Glass */}
       <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
-        <nav className="flex items-center justify-between w-full max-w-4xl px-4 py-3 bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl">
+        <nav
+          className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
+          style={{
+            background: "rgba(10,10,10,0.55)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            border: "0.5px solid rgba(255,255,255,0.12)",
+          }}
+        >
           <div className="flex items-center gap-2 pl-2">
             <ShieldCheck className="w-5 h-5 text-white" />
             <span className="text-sm font-semibold tracking-tight text-white">Chainproof</span>
@@ -35,14 +43,29 @@ export function VariantC() {
       </div>
 
       {/* Hero Section */}
-      <section id="home" className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-48 pb-32 text-center overflow-hidden">
+      <section
+        id="home"
+        className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-48 pb-32 text-center overflow-hidden"
+      >
+        {/* Static atmospheric glow blob — behind headline */}
+        <div
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse at center, rgba(99,130,255,0.22) 0%, rgba(6,182,212,0.08) 50%, transparent 70%)",
+            filter: "blur(80px)",
+          }}
+        />
+
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
           className="flex flex-col items-center max-w-5xl mx-auto z-10"
         >
-          <h1 className="text-6xl md:text-8xl lg:text-[100px] leading-[1.05] font-medium tracking-tight text-white mb-8">
+          <h1
+            className="text-6xl md:text-8xl lg:text-[100px] leading-[1.05] font-medium tracking-tight text-white mb-8"
+            style={{ fontFeatureSettings: "'kern' 1" }}
+          >
             Deposit insurance for the onchain economy.
           </h1>
           <p className="max-w-2xl mb-12 text-lg md:text-xl text-gray-400 leading-relaxed font-medium">
@@ -50,22 +73,38 @@ export function VariantC() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <button className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black transition-transform bg-white rounded-full hover:scale-105">
+            <button className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors">
               Get covered <ArrowRight className="w-4 h-4" />
             </button>
-            <button className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white transition-colors bg-white/5 border border-white/10 rounded-full hover:bg-white/10">
+            <button
+              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/10"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "0.5px solid rgba(255,255,255,0.12)",
+                backdropFilter: "blur(24px)",
+                WebkitBackdropFilter: "blur(24px)",
+              }}
+            >
               Read the documentation
             </button>
           </div>
 
           <div className="flex flex-col items-center gap-6">
-            <div className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 border border-white/10 rounded-full bg-white/5 group hover:bg-white/10 transition-colors cursor-pointer">
+            <div
+              className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/10 transition-colors"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "0.5px solid rgba(255,255,255,0.12)",
+                backdropFilter: "blur(24px)",
+                WebkitBackdropFilter: "blur(24px)",
+              }}
+            >
               <span className="flex items-center justify-center w-4 h-4 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>
+                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
               </span>
               Introducing DeFi Deposit Insurance
               <span className="mx-1 text-gray-500">·</span>
-              <span className="flex items-center text-white group-hover:underline">
+              <span className="flex items-center text-white hover:underline">
                 Learn more <ChevronRight className="w-3 h-3 ml-1" />
               </span>
             </div>
@@ -75,64 +114,104 @@ export function VariantC() {
             </p>
           </div>
         </motion.div>
-        
-        {/* Very subtle noise/glow in the center behind hero text */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none"></div>
       </section>
 
       {/* Lines of Business Section */}
       <section id="lines-of-business" className="px-4 py-32 md:py-48">
         <div className="max-w-6xl mx-auto">
           <div className="mb-20 text-center">
-            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white">Coverage products</h2>
+            <h2
+              className="text-3xl md:text-4xl font-medium tracking-tight text-white"
+              style={{ fontFeatureSettings: "'kern' 1" }}
+            >
+              Coverage products
+            </h2>
             <p className="mt-4 text-gray-400">Comprehensive protection tailored for digital asset infrastructure.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Elevated Lead Product */}
-            <div className="group relative p-8 bg-[#0a0a0a] border border-white/20 rounded-2xl flex flex-col items-start transition-all hover:border-white/40 md:-mt-4 md:mb-4 shadow-[0_0_40px_rgba(255,255,255,0.03)] z-10">
-              <div className="p-3 mb-6 bg-white/10 rounded-xl">
+            <div
+              className="group relative p-8 rounded-2xl flex flex-col items-start transition-all md:-mt-4 md:mb-4 z-10"
+              style={{
+                background: "rgba(255,255,255,0.06)",
+                backdropFilter: "blur(24px)",
+                WebkitBackdropFilter: "blur(24px)",
+                border: "0.5px solid rgba(255,255,255,0.2)",
+                boxShadow: "0 0 40px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.06)",
+              }}
+            >
+              <div
+                className="p-3 mb-6 rounded-xl"
+                style={{
+                  background: "rgba(255,255,255,0.1)",
+                  border: "0.5px solid rgba(255,255,255,0.15)",
+                }}
+              >
                 <Lock className="w-6 h-6 text-white" />
               </div>
-              <h3 className="mb-3 text-lg font-medium text-white">Deposit Insurance</h3>
+              <h3 className="mb-3 text-lg font-medium text-white tracking-tight">Deposit Insurance</h3>
               <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow">
                 Protection against loss of digital assets due to smart contract exploits, hacks, or operational failures in DeFi and CeFi.
               </p>
-              <button className="flex items-center text-sm font-medium text-white group-hover:gap-2 transition-all gap-1">
-                Learn more <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+              <button className="flex items-center text-sm font-medium text-white gap-1 hover:gap-2 transition-all">
+                Learn more <ArrowRight className="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity" />
               </button>
             </div>
 
             {/* Standard Products */}
-            <div className="group p-8 bg-[#0a0a0a] border border-white/5 rounded-2xl flex flex-col items-start transition-colors hover:border-white/20 hover:bg-[#111]">
-              <div className="p-3 mb-6 bg-white/5 rounded-xl group-hover:bg-white/10 transition-colors">
-                <Shield className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors" />
+            {[
+              {
+                icon: Shield,
+                title: "D&O Insurance",
+                body: "Directors & Officers liability coverage specialized for the unique regulatory and legal risks of Web3 companies.",
+              },
+              {
+                icon: Cpu,
+                title: "Slashing Insurance",
+                body: "Mitigates financial loss for validators and delegators resulting from protocol-level slashing events on PoS networks.",
+              },
+              {
+                icon: Activity,
+                title: "Crime Insurance",
+                body: "First-party protection against internal theft, social engineering, and cyber-crime targeting digital asset treasuries.",
+              },
+            ].map(({ icon: Icon, title, body }, i) => (
+              <div
+                key={i}
+                className="group p-8 rounded-2xl flex flex-col items-start transition-all"
+                style={{
+                  background: "rgba(255,255,255,0.02)",
+                  backdropFilter: "blur(24px)",
+                  WebkitBackdropFilter: "blur(24px)",
+                  border: "0.5px solid rgba(255,255,255,0.08)",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.05)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.15)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+                }}
+              >
+                <div
+                  className="p-3 mb-6 rounded-xl transition-colors"
+                  style={{
+                    background: "rgba(255,255,255,0.05)",
+                    border: "0.5px solid rgba(255,255,255,0.1)",
+                  }}
+                >
+                  <Icon className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="mb-3 text-lg font-medium text-gray-200 group-hover:text-white transition-colors tracking-tight">
+                  {title}
+                </h3>
+                <p className="text-sm text-gray-500 leading-relaxed mb-8 flex-grow group-hover:text-gray-400 transition-colors">
+                  {body}
+                </p>
               </div>
-              <h3 className="mb-3 text-lg font-medium text-gray-200 group-hover:text-white transition-colors">D&O Insurance</h3>
-              <p className="text-sm text-gray-500 leading-relaxed mb-8 flex-grow group-hover:text-gray-400 transition-colors">
-                Directors & Officers liability coverage specialized for the unique regulatory and legal risks of Web3 companies.
-              </p>
-            </div>
-
-            <div className="group p-8 bg-[#0a0a0a] border border-white/5 rounded-2xl flex flex-col items-start transition-colors hover:border-white/20 hover:bg-[#111]">
-              <div className="p-3 mb-6 bg-white/5 rounded-xl group-hover:bg-white/10 transition-colors">
-                <Cpu className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors" />
-              </div>
-              <h3 className="mb-3 text-lg font-medium text-gray-200 group-hover:text-white transition-colors">Slashing Insurance</h3>
-              <p className="text-sm text-gray-500 leading-relaxed mb-8 flex-grow group-hover:text-gray-400 transition-colors">
-                Mitigates financial loss for validators and delegators resulting from protocol-level slashing events on PoS networks.
-              </p>
-            </div>
-
-            <div className="group p-8 bg-[#0a0a0a] border border-white/5 rounded-2xl flex flex-col items-start transition-colors hover:border-white/20 hover:bg-[#111]">
-              <div className="p-3 mb-6 bg-white/5 rounded-xl group-hover:bg-white/10 transition-colors">
-                <Activity className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors" />
-              </div>
-              <h3 className="mb-3 text-lg font-medium text-gray-200 group-hover:text-white transition-colors">Crime Insurance</h3>
-              <p className="text-sm text-gray-500 leading-relaxed mb-8 flex-grow group-hover:text-gray-400 transition-colors">
-                First-party protection against internal theft, social engineering, and cyber-crime targeting digital asset treasuries.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -141,41 +220,45 @@ export function VariantC() {
       <section className="px-4 py-32 md:py-48 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-            <div className="flex flex-col items-start">
-              <div className="mb-6 border border-white/10 p-4 rounded-full">
-                <ShieldCheck className="w-6 h-6 text-white" strokeWidth={1.5} />
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Fully Regulated",
+                body: "Licensed by the Bermuda Monetary Authority. We operate with strict compliance, capital requirements, and transparency standards.",
+              },
+              {
+                icon: Activity,
+                title: "Onchain Expertise",
+                body: "Our underwriting engine evaluates smart contract code, protocol economics, and historical onchain data to price risk accurately.",
+              },
+              {
+                icon: Lock,
+                title: "Deep Capacity",
+                body: "Backed by leading global reinsurers. We provide meaningful limits to secure even the largest digital asset custodians and protocols.",
+              },
+            ].map(({ icon: Icon, title, body }, i) => (
+              <div key={i} className="flex flex-col items-start">
+                <div
+                  className="mb-6 p-4 rounded-full"
+                  style={{
+                    border: "0.5px solid rgba(255,255,255,0.12)",
+                    backdropFilter: "blur(24px)",
+                    WebkitBackdropFilter: "blur(24px)",
+                    background: "rgba(255,255,255,0.03)",
+                  }}
+                >
+                  <Icon className="w-6 h-6 text-white" strokeWidth={1.5} />
+                </div>
+                <h3 className="mb-3 text-xl font-medium text-white tracking-tight">{title}</h3>
+                <p className="text-gray-400 leading-relaxed text-sm">{body}</p>
               </div>
-              <h3 className="mb-3 text-xl font-medium text-white">Fully Regulated</h3>
-              <p className="text-gray-400 leading-relaxed text-sm">
-                Licensed by the Bermuda Monetary Authority. We operate with strict compliance, capital requirements, and transparency standards.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start">
-              <div className="mb-6 border border-white/10 p-4 rounded-full">
-                <Activity className="w-6 h-6 text-white" strokeWidth={1.5} />
-              </div>
-              <h3 className="mb-3 text-xl font-medium text-white">Onchain Expertise</h3>
-              <p className="text-gray-400 leading-relaxed text-sm">
-                Our underwriting engine evaluates smart contract code, protocol economics, and historical onchain data to price risk accurately.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start">
-              <div className="mb-6 border border-white/10 p-4 rounded-full">
-                <Lock className="w-6 h-6 text-white" strokeWidth={1.5} />
-              </div>
-              <h3 className="mb-3 text-xl font-medium text-white">Deep Capacity</h3>
-              <p className="text-gray-400 leading-relaxed text-sm">
-                Backed by leading global reinsurers. We provide meaningful limits to secure even the largest digital asset custodians and protocols.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Careers Section */}
-      <section id="careers" className="px-4 py-32 md:py-48 border-t border-white/5">
+      <section id="careers" className="px-4 py-32 md:py-48 border-t border-white/[0.06]">
         <div className="max-w-4xl mx-auto">
           <div className="mb-16">
             <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white">Join the team</h2>
@@ -187,15 +270,20 @@ export function VariantC() {
               { role: "Smart Contract Underwriter", dept: "Risk", loc: "Remote / Global" },
               { role: "Actuary, Digital Assets", dept: "Actuarial", loc: "Remote / US" },
               { role: "Senior Rust Developer", dept: "Engineering", loc: "Remote / Global" },
-              { role: "Head of Compliance", dept: "Legal", loc: "Bermuda" }
+              { role: "Head of Compliance", dept: "Legal", loc: "Bermuda" },
             ].map((job, i) => (
-              <a 
-                key={i} 
-                href="#" 
-                className="group flex flex-col md:flex-row md:items-center justify-between py-6 border-b border-white/5 hover:bg-white/[0.02] transition-colors -mx-4 px-4 rounded-lg"
+              <a
+                key={i}
+                href="#"
+                className="group flex flex-col md:flex-row md:items-center justify-between py-6 -mx-4 px-4 rounded-lg transition-colors"
+                style={{ borderBottom: "0.5px solid rgba(255,255,255,0.06)" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "")}
               >
                 <div className="mb-2 md:mb-0">
-                  <h4 className="text-lg font-medium text-white group-hover:text-gray-200 transition-colors">{job.role}</h4>
+                  <h4 className="text-lg font-medium text-white group-hover:text-gray-200 transition-colors tracking-tight">
+                    {job.role}
+                  </h4>
                 </div>
                 <div className="flex items-center gap-6 text-sm text-gray-500 font-medium">
                   <span className="w-24">{job.dept}</span>
@@ -205,33 +293,46 @@ export function VariantC() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3 p-4 border border-white/10 rounded-xl bg-white/5 w-fit">
+          <div
+            className="flex items-center gap-3 p-4 rounded-xl w-fit"
+            style={{
+              background: "rgba(255,255,255,0.04)",
+              border: "0.5px solid rgba(255,255,255,0.1)",
+              backdropFilter: "blur(24px)",
+              WebkitBackdropFilter: "blur(24px)",
+            }}
+          >
             <Mail className="w-4 h-4 text-gray-400" />
-            <span className="text-sm text-gray-300">Don't see a fit? Reach out at <a href="mailto:careers@chainproof.co" className="text-white hover:underline">careers@chainproof.co</a></span>
+            <span className="text-sm text-gray-300">
+              Don't see a fit? Reach out at{" "}
+              <a href="mailto:careers@chainproof.co" className="text-white hover:underline">
+                careers@chainproof.co
+              </a>
+            </span>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="px-4 py-32 md:py-48 border-t border-white/5 text-center">
+      <section className="px-4 py-32 md:py-48 border-t border-white/[0.06] text-center">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6">
+          <h2
+            className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6"
+            style={{ fontFeatureSettings: "'kern' 1" }}
+          >
             Secure your protocol today.
           </h2>
-          <p className="text-xl text-gray-400 mb-12">
-            Get comprehensive coverage tailored to your specific risk profile.
-          </p>
-          <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium text-black transition-transform bg-white rounded-full hover:scale-105">
+          <p className="text-xl text-gray-400 mb-12">Get comprehensive coverage tailored to your specific risk profile.</p>
+          <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors">
             Request a quote <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </section>
 
-      {/* Footer using shared layout but overriding to pure black */}
-      <ChainproofFooter 
-        bgClass="bg-black" 
-        borderClass="border-white/10" 
-        textClass="text-gray-500" 
+      <ChainproofFooter
+        bgClass="bg-black"
+        borderClass="border-white/[0.06]"
+        textClass="text-gray-500"
         linkClass="text-gray-400 hover:text-white transition-colors"
         logoClass="text-white"
       />

@@ -17,7 +17,7 @@ export function ChainproofNav({
   logoAccentClass = "text-blue-500",
 }: ChainproofNavProps) {
   return (
-    <nav className={`sticky top-0 z-50 border-b ${borderClass} ${bgClass} backdrop-blur-md`}>
+    <nav className={`sticky top-0 z-50 border-b ${borderClass} ${bgClass} backdrop-blur-xl`}>
       <div className="container mx-auto px-6 h-20 flex items-center justify-between max-w-6xl">
         <div className="flex items-center gap-2">
           <ShieldCheck className={`w-7 h-7 ${logoAccentClass}`} strokeWidth={2} />
