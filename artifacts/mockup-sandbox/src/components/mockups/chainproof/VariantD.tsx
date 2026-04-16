@@ -1,10 +1,11 @@
 import React from "react";
 import { ShieldCheck, ArrowRight, Activity, Shield, FileText, Menu, MapPin, Briefcase } from "lucide-react";
 import { ChainproofFooter } from "./_shared/ChainproofLayout";
+import heroBg from "@/assets/hero-bg.png";
+import dotsOverlay from "@/assets/dots-overlay.png";
 
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
-const GRID = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='0.5'/></svg>")`;
 
 const glassCard = {
   background: "rgba(255,255,255,0.05)",
@@ -69,52 +70,39 @@ export function VariantD() {
 
       {/* Hero Section */}
       <main className="px-6 md:px-10 pt-10 pb-24 max-w-[1600px] mx-auto relative overflow-hidden">
-        {/* SVG grid — 3% opacity, only visible at light-leak intersections */}
-        <div
-          className="absolute inset-0 pointer-events-none z-0"
-          style={{ backgroundImage: GRID, backgroundSize: "60px 60px" }}
+        {/* Hero background image */}
+        <img
+          src={heroBg}
+          alt=""
+          className="absolute inset-0 w-full h-full pointer-events-none z-0"
+          style={{ objectFit: "cover", objectPosition: "left center" }}
         />
 
-        {/* Light leak 1 — #0052FF, deep blue, upper-left, directional as if from behind UI */}
+        {/* Bottom fade — image bleeds into page black */}
         <div
-          className="absolute pointer-events-none z-[1]"
+          className="absolute bottom-0 left-0 right-0 h-56 pointer-events-none z-[1]"
+          style={{ background: "linear-gradient(to bottom, transparent 0%, #000000 100%)" }}
+        />
+
+        {/* Scrim — left-biased veil so gradient stays vivid, left-column text readable */}
+        <div
+          className="absolute inset-0 pointer-events-none z-[2]"
           style={{
-            top: "-200px",
-            left: "-100px",
-            width: "1000px",
-            height: "800px",
-            background: "radial-gradient(ellipse at 20% 15%, rgba(0,82,255,0.38) 0%, rgba(0,82,255,0.12) 35%, transparent 65%)",
-            filter: "blur(60px)",
+            background: "linear-gradient(to right, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.04) 100%)",
           }}
         />
-        {/* Light leak 2 — #4DDAFF, bright cyan, upper-right edge, crossing the blue */}
-        <div
-          className="absolute pointer-events-none z-[1]"
-          style={{
-            top: "-120px",
-            right: "-80px",
-            width: "800px",
-            height: "600px",
-            background: "radial-gradient(ellipse at 80% 10%, rgba(77,218,255,0.28) 0%, rgba(77,218,255,0.07) 40%, transparent 65%)",
-            filter: "blur(80px)",
-          }}
-        />
-        {/* Light leak 3 — subtle blue ambient wash, lower center */}
-        <div
-          className="absolute pointer-events-none z-[1]"
-          style={{
-            bottom: "0px",
-            left: "20%",
-            width: "900px",
-            height: "350px",
-            background: "radial-gradient(ellipse at 40% 100%, rgba(0,82,255,0.1) 0%, transparent 60%)",
-            filter: "blur(100px)",
-          }}
+
+        {/* Dots overlay — img so mix-blend-mode blends against all rendered layers */}
+        <img
+          src={dotsOverlay}
+          alt=""
+          className="absolute inset-0 w-full h-full pointer-events-none z-[3]"
+          style={{ objectFit: "fill", opacity: 0.45, mixBlendMode: "screen" }}
         />
 
         {/* Film-stock grain overlay — low-frequency, coarse */}
         <div
-          className="absolute inset-0 pointer-events-none z-20"
+          className="absolute inset-0 pointer-events-none z-[4]"
           style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
         />
 
@@ -124,7 +112,7 @@ export function VariantD() {
             className="text-[60px] md:text-[100px] lg:text-[120px] leading-[0.9] font-bold tracking-tighter text-[#7DD3FC] max-w-[1400px]"
             style={{
               fontFeatureSettings: "'kern' 1",
-              textShadow: "0 0 20px rgba(77,218,255,0.3)",
+              textShadow: "0 2px 28px rgba(0,0,0,0.65), 0 0 20px rgba(77,218,255,0.3)",
             }}
           >
             Insurance built for the onchain economy.
@@ -139,7 +127,7 @@ export function VariantD() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 relative z-10">
           {/* Left Column */}
           <div className="lg:col-span-5 flex flex-col justify-start">
-            <p className="text-xl md:text-2xl text-zinc-400 mb-8 leading-relaxed max-w-xl font-light">
+            <p className="text-xl md:text-2xl text-white/75 mb-8 leading-relaxed max-w-xl font-light" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
               Regulated crypto insurance for DeFi protocols, exchanges, and digital asset custodians. Backed by
               institutional capital and governed by the Bermuda Monetary Authority.
             </p>
