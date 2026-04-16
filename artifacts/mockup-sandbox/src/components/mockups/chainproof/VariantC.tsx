@@ -47,12 +47,13 @@ export function VariantC() {
         id="home"
         className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-48 pb-32 text-center overflow-hidden"
       >
-        {/* Static atmospheric glow blob — behind headline */}
+        {/* Static atmospheric glow blob — blur(120px), ~30% opacity */}
         <div
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] pointer-events-none"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse at center, rgba(99,130,255,0.22) 0%, rgba(6,182,212,0.08) 50%, transparent 70%)",
-            filter: "blur(80px)",
+            background:
+              "radial-gradient(ellipse at center, rgba(99,130,255,0.30) 0%, rgba(6,182,212,0.12) 50%, transparent 70%)",
+            filter: "blur(120px)",
           }}
         />
 
@@ -69,7 +70,8 @@ export function VariantC() {
             Deposit insurance for the onchain economy.
           </h1>
           <p className="max-w-2xl mb-12 text-lg md:text-xl text-gray-400 leading-relaxed font-medium">
-            Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by global reinsurers.
+            Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by
+            global reinsurers.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
@@ -77,7 +79,7 @@ export function VariantC() {
               Get covered <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/10"
+              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.08]"
               style={{
                 background: "rgba(255,255,255,0.05)",
                 border: "0.5px solid rgba(255,255,255,0.12)",
@@ -91,7 +93,7 @@ export function VariantC() {
 
           <div className="flex flex-col items-center gap-6">
             <div
-              className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/10 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/[0.08] transition-colors"
               style={{
                 background: "rgba(255,255,255,0.05)",
                 border: "0.5px solid rgba(255,255,255,0.12)",
@@ -100,7 +102,7 @@ export function VariantC() {
               }}
             >
               <span className="flex items-center justify-center w-4 h-4 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                <div className="w-1.5 h-1.5 bg-white rounded-full" />
               </span>
               Introducing DeFi Deposit Insurance
               <span className="mx-1 text-gray-500">·</span>
@@ -132,13 +134,14 @@ export function VariantC() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Elevated Lead Product */}
             <div
-              className="group relative p-8 rounded-2xl flex flex-col items-start transition-all md:-mt-4 md:mb-4 z-10"
+              className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors md:-mt-4 md:mb-4 z-10"
               style={{
                 background: "rgba(255,255,255,0.06)",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
                 border: "0.5px solid rgba(255,255,255,0.2)",
-                boxShadow: "0 0 40px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.06)",
+                boxShadow:
+                  "0 0 40px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.06)",
               }}
             >
               <div
@@ -152,9 +155,10 @@ export function VariantC() {
               </div>
               <h3 className="mb-3 text-lg font-medium text-white tracking-tight">Deposit Insurance</h3>
               <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow">
-                Protection against loss of digital assets due to smart contract exploits, hacks, or operational failures in DeFi and CeFi.
+                Protection against loss of digital assets due to smart contract exploits, hacks, or operational
+                failures in DeFi and CeFi.
               </p>
-              <button className="flex items-center text-sm font-medium text-white gap-1 hover:gap-2 transition-all">
+              <button className="flex items-center text-sm font-medium text-white gap-1 group-hover:gap-2 transition-all">
                 Learn more <ArrowRight className="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity" />
               </button>
             </div>
@@ -179,24 +183,16 @@ export function VariantC() {
             ].map(({ icon: Icon, title, body }, i) => (
               <div
                 key={i}
-                className="group p-8 rounded-2xl flex flex-col items-start transition-all"
+                className="group p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.04]"
                 style={{
                   background: "rgba(255,255,255,0.02)",
                   backdropFilter: "blur(24px)",
                   WebkitBackdropFilter: "blur(24px)",
                   border: "0.5px solid rgba(255,255,255,0.08)",
                 }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.05)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.15)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
-                }}
               >
                 <div
-                  className="p-3 mb-6 rounded-xl transition-colors"
+                  className="p-3 mb-6 rounded-xl"
                   style={{
                     background: "rgba(255,255,255,0.05)",
                     border: "0.5px solid rgba(255,255,255,0.1)",
@@ -275,10 +271,8 @@ export function VariantC() {
               <a
                 key={i}
                 href="#"
-                className="group flex flex-col md:flex-row md:items-center justify-between py-6 -mx-4 px-4 rounded-lg transition-colors"
+                className="group flex flex-col md:flex-row md:items-center justify-between py-6 -mx-4 px-4 rounded-lg transition-colors hover:bg-white/[0.02]"
                 style={{ borderBottom: "0.5px solid rgba(255,255,255,0.06)" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "")}
               >
                 <div className="mb-2 md:mb-0">
                   <h4 className="text-lg font-medium text-white group-hover:text-gray-200 transition-colors tracking-tight">
@@ -322,7 +316,9 @@ export function VariantC() {
           >
             Secure your protocol today.
           </h2>
-          <p className="text-xl text-gray-400 mb-12">Get comprehensive coverage tailored to your specific risk profile.</p>
+          <p className="text-xl text-gray-400 mb-12">
+            Get comprehensive coverage tailored to your specific risk profile.
+          </p>
           <button className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors">
             Request a quote <ArrowRight className="w-4 h-4" />
           </button>

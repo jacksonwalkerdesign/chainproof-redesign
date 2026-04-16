@@ -28,7 +28,7 @@ export function VariantD() {
 
         <div className="hidden md:flex">
           <button
-            className="px-5 py-2.5 rounded-full text-sm font-medium transition-colors uppercase tracking-wide text-zinc-300"
+            className="px-5 py-2.5 rounded-full text-sm font-medium transition-colors uppercase tracking-wide text-zinc-300 hover:bg-white/[0.06]"
             style={{
               border: "0.5px solid rgba(255,255,255,0.15)",
               background: "rgba(255,255,255,0.04)",
@@ -47,12 +47,13 @@ export function VariantD() {
 
       {/* Hero Section */}
       <main className="px-6 md:px-10 pt-10 pb-24 max-w-[1600px] mx-auto relative">
-        {/* Static atmospheric glow blob — behind headline */}
+        {/* Static atmospheric glow blob — blur(120px), ~30% opacity */}
         <div
-          className="absolute top-0 left-0 w-[900px] h-[500px] pointer-events-none"
+          className="absolute top-0 left-0 w-[900px] h-[600px] pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse at top left, rgba(125,211,252,0.12) 0%, rgba(56,189,248,0.06) 40%, transparent 70%)",
-            filter: "blur(100px)",
+            background:
+              "radial-gradient(ellipse at top left, rgba(125,211,252,0.30) 0%, rgba(56,189,248,0.12) 40%, transparent 70%)",
+            filter: "blur(120px)",
           }}
         />
 
@@ -74,14 +75,15 @@ export function VariantD() {
           {/* Left Column */}
           <div className="lg:col-span-5 flex flex-col justify-start">
             <p className="text-xl md:text-2xl text-zinc-400 mb-8 leading-relaxed max-w-xl font-light">
-              Regulated crypto insurance for DeFi protocols, exchanges, and digital asset custodians. Backed by institutional capital and governed by the Bermuda Monetary Authority.
+              Regulated crypto insurance for DeFi protocols, exchanges, and digital asset custodians. Backed by
+              institutional capital and governed by the Bermuda Monetary Authority.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <button className="px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors flex items-center gap-2">
                 Explore Coverage <ArrowRight className="w-4 h-4" />
               </button>
               <button
-                className="px-8 py-4 rounded-full font-semibold text-white transition-colors"
+                className="px-8 py-4 rounded-full font-semibold text-white transition-colors hover:bg-white/[0.06]"
                 style={{
                   border: "0.5px solid rgba(255,255,255,0.15)",
                   background: "rgba(255,255,255,0.04)",
@@ -94,7 +96,7 @@ export function VariantD() {
             </div>
           </div>
 
-          {/* Right Column Stats — glassmorphism */}
+          {/* Right Column Stats — Liquid Glass */}
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div
               className="p-8 flex flex-col justify-between aspect-[4/3] md:aspect-auto"
@@ -171,7 +173,9 @@ export function VariantD() {
             >
               Coverage across<br />leading networks
             </h2>
-            <p className="text-zinc-400 max-w-sm text-lg">We support multi-chain deployments and cross-chain messaging protocols.</p>
+            <p className="text-zinc-400 max-w-sm text-lg">
+              We support multi-chain deployments and cross-chain messaging protocols.
+            </p>
           </div>
 
           <div
@@ -184,10 +188,7 @@ export function VariantD() {
             {["Ethereum", "Solana", "Arbitrum", "Avalanche", "Base", "Polygon", "Optimism", "Sui"].map((chain) => (
               <div
                 key={chain}
-                className="aspect-[2/1] flex items-center justify-center p-6 group transition-colors"
-                style={{ background: "#0d0d0d" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#111")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "#0d0d0d")}
+                className="aspect-[2/1] flex items-center justify-center p-6 group transition-colors bg-[#0d0d0d] hover:bg-[#111]"
               >
                 <span
                   className="text-2xl font-bold tracking-tight text-zinc-600 group-hover:text-white transition-colors"
@@ -241,7 +242,8 @@ export function VariantD() {
                     Deposit Insurance
                   </h3>
                   <p className="text-xl text-zinc-400 max-w-xl mb-10 leading-relaxed">
-                    Protecting institutional deposits in smart contracts, exchanges, and custodians against hacks, exploits, and technical failures.
+                    Protecting institutional deposits in smart contracts, exchanges, and custodians against hacks,
+                    exploits, and technical failures.
                   </p>
                   <a href="#" className="inline-flex items-center gap-2 text-sky-400 font-semibold hover:text-sky-300 transition-colors">
                     View coverage details <ArrowRight className="w-4 h-4" />
@@ -251,68 +253,51 @@ export function VariantD() {
             </div>
 
             <div className="flex flex-col gap-6">
-              {[
-                {
-                  title: "D&O Insurance",
-                  body: "Directors and Officers liability coverage specifically tailored for DAO contributors and web3 founders.",
-                },
-                {
-                  title: "Slashing Insurance",
-                  body: "Protection for validators and staking providers against unintended slashing penalties.",
-                },
-              ].map(({ title, body }, i) => (
-                <div
-                  key={i}
-                  className="p-8 flex-1 flex flex-col justify-between group transition-all"
-                  style={{
-                    background: "rgba(255,255,255,0.02)",
-                    backdropFilter: "blur(24px)",
-                    WebkitBackdropFilter: "blur(24px)",
-                    border: "0.5px solid rgba(255,255,255,0.08)",
-                  }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.15)")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)")}
-                >
-                  <h3
-                    className="text-2xl font-bold text-white tracking-tight mb-4"
-                    style={{ fontFeatureSettings: "'kern' 1" }}
-                  >
-                    {title}
-                  </h3>
-                  <p className="text-zinc-400 mb-8">{body}</p>
-                  <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-sky-400 transition-colors text-sm">
-                    Learn more <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              ))}
-            </div>
-
-            {/* Crime Insurance — full-width card */}
-            <div
-              className="md:col-span-3 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 group transition-all"
-              style={{
-                background: "rgba(255,255,255,0.02)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-                border: "0.5px solid rgba(255,255,255,0.08)",
-              }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.15)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)")}
-            >
-              <div>
+              <div
+                className="p-8 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.04]"
+                style={{
+                  background: "rgba(255,255,255,0.02)",
+                  backdropFilter: "blur(24px)",
+                  WebkitBackdropFilter: "blur(24px)",
+                  border: "0.5px solid rgba(255,255,255,0.08)",
+                }}
+              >
                 <h3
-                  className="text-2xl font-bold text-white tracking-tight mb-3"
+                  className="text-2xl font-bold text-white tracking-tight mb-4"
                   style={{ fontFeatureSettings: "'kern' 1" }}
                 >
-                  Crime Insurance
+                  D&O Insurance
                 </h3>
-                <p className="text-zinc-400 max-w-2xl">
-                  First-party coverage protecting digital assets against theft, hacks, and unauthorized transfers from cold and hot storage environments.
+                <p className="text-zinc-400 mb-8">
+                  Directors and Officers liability coverage specifically tailored for DAO contributors and web3 founders.
                 </p>
+                <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-sky-400 transition-colors text-sm">
+                  Learn more <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
-              <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-sky-400 transition-colors text-sm flex-shrink-0">
-                Learn more <ArrowRight className="w-4 h-4" />
-              </a>
+
+              <div
+                className="p-8 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.04]"
+                style={{
+                  background: "rgba(255,255,255,0.02)",
+                  backdropFilter: "blur(24px)",
+                  WebkitBackdropFilter: "blur(24px)",
+                  border: "0.5px solid rgba(255,255,255,0.08)",
+                }}
+              >
+                <h3
+                  className="text-2xl font-bold text-white tracking-tight mb-4"
+                  style={{ fontFeatureSettings: "'kern' 1" }}
+                >
+                  Slashing Insurance
+                </h3>
+                <p className="text-zinc-400 mb-8">
+                  Protection for validators and staking providers against unintended slashing penalties.
+                </p>
+                <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-sky-400 transition-colors text-sm">
+                  Learn more <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -376,7 +361,9 @@ export function VariantD() {
           >
             Open Roles
           </h2>
-          <p className="text-xl text-zinc-400 max-w-2xl">Join a team of actuaries, engineers, and risk experts building the safety net for web3.</p>
+          <p className="text-xl text-zinc-400 max-w-2xl">
+            Join a team of actuaries, engineers, and risk experts building the safety net for web3.
+          </p>
         </div>
 
         <div
@@ -397,12 +384,10 @@ export function VariantD() {
             <a
               key={idx}
               href="#"
-              className="flex flex-col sm:flex-row sm:items-center justify-between p-6 md:p-8 transition-colors group"
+              className="flex flex-col sm:flex-row sm:items-center justify-between p-6 md:p-8 transition-colors group hover:bg-white/[0.03]"
               style={{
                 borderTop: idx > 0 ? "0.5px solid rgba(255,255,255,0.07)" : undefined,
               }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "")}
             >
               <div>
                 <h3
@@ -412,14 +397,18 @@ export function VariantD() {
                   {job.role}
                 </h3>
                 <div className="flex items-center gap-4 text-zinc-500 text-sm">
-                  <span className="flex items-center gap-1.5"><Briefcase className="w-4 h-4" /> {job.dept}</span>
-                  <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {job.loc}</span>
+                  <span className="flex items-center gap-1.5">
+                    <Briefcase className="w-4 h-4" /> {job.dept}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4" /> {job.loc}
+                  </span>
                 </div>
               </div>
               <div className="mt-4 sm:mt-0 flex items-center gap-4">
                 <span className="text-zinc-400 text-sm hidden sm:block">{job.type}</span>
                 <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center group-hover:border-sky-500/50 group-hover:bg-sky-500/10 transition-colors"
+                  className="w-10 h-10 rounded-full flex items-center justify-center group-hover:bg-sky-500/10 transition-colors"
                   style={{ border: "0.5px solid rgba(255,255,255,0.1)" }}
                 >
                   <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-sky-400" />

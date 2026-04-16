@@ -6,7 +6,7 @@ export function VariantB() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
       <ChainproofNav
-        bgClass="bg-slate-950/40 backdrop-blur-xl"
+        bgClass="bg-slate-950/40"
         borderClass="border-white/[0.06]"
         linkClass="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors"
         ctaClass="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded border-0 text-sm px-5 py-2"
@@ -16,7 +16,7 @@ export function VariantB() {
       <main>
         {/* Hero Section */}
         <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden">
-          {/* Static atmospheric gradient background */}
+          {/* Static atmospheric deep navy gradient */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -25,12 +25,13 @@ export function VariantB() {
             }}
           />
 
-          {/* Static glow blob behind headline */}
+          {/* Static glow blob — blur(120px), ~33% opacity */}
           <div
-            className="absolute top-0 left-1/4 w-[600px] h-[400px] pointer-events-none"
+            className="absolute top-0 left-1/4 w-[700px] h-[500px] pointer-events-none"
             style={{
-              background: "radial-gradient(ellipse at center, rgba(6,182,212,0.18) 0%, transparent 70%)",
-              filter: "blur(80px)",
+              background:
+                "radial-gradient(ellipse at center, rgba(6,182,212,0.33) 0%, rgba(6,182,212,0.08) 50%, transparent 70%)",
+              filter: "blur(120px)",
             }}
           />
 
@@ -55,13 +56,16 @@ export function VariantB() {
               <button className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-6 py-3 rounded font-semibold transition-colors">
                 Explore Coverage
               </button>
-              <button className="px-6 py-3 rounded font-semibold border border-white/10 hover:border-white/20 hover:bg-white/5 backdrop-blur-sm transition-colors text-slate-50">
+              <button className="px-6 py-3 rounded font-semibold border border-white/10 hover:border-white/20 hover:bg-white/[0.05] transition-colors text-slate-50">
                 View Underwriting Metrics
               </button>
             </div>
 
-            {/* Metrics Row — glassmorphism */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.06] border border-white/[0.06] rounded overflow-hidden">
+            {/* Metrics Row — Liquid Glass */}
+            <div
+              className="grid grid-cols-2 md:grid-cols-4 gap-px rounded overflow-hidden"
+              style={{ background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.06)" }}
+            >
               {[
                 { label: "Insurance Products", value: "4", icon: Activity },
                 { label: "Status", value: "Regulated Insurer", icon: Shield },
@@ -91,7 +95,10 @@ export function VariantB() {
           <div className="max-w-6xl mx-auto">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <h2 className="text-3xl font-bold text-slate-50 mb-2 tracking-tight" style={{ fontFeatureSettings: "'kern' 1" }}>
+                <h2
+                  className="text-3xl font-bold text-slate-50 mb-2 tracking-tight"
+                  style={{ fontFeatureSettings: "'kern' 1" }}
+                >
                   Lines of Business
                 </h2>
                 <p className="text-slate-400">Comprehensive coverage parameters for institutional risk.</p>
@@ -101,40 +108,45 @@ export function VariantB() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.06] border border-white/[0.06] rounded overflow-hidden">
+            <div
+              className="grid grid-cols-1 md:grid-cols-2 gap-px rounded overflow-hidden"
+              style={{ background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.06)" }}
+            >
               {[
                 {
                   title: "Deposit Insurance",
-                  description: "Protection against loss of assets held in custodial wallets, exchanges, and lending platforms due to unauthorized access or internal fraud.",
+                  description:
+                    "Protection against loss of assets held in custodial wallets, exchanges, and lending platforms due to unauthorized access or internal fraud.",
                   id: "DEP-01",
                   featured: true,
                 },
                 {
                   title: "D&O Insurance",
-                  description: "Directors and Officers liability coverage specifically engineered for the unique regulatory and operational risks of Web3 governance bodies.",
+                  description:
+                    "Directors and Officers liability coverage specifically engineered for the unique regulatory and operational risks of Web3 governance bodies.",
                   id: "DNO-02",
                   featured: false,
                 },
                 {
                   title: "Slashing Insurance",
-                  description: "Coverage for institutional node operators against financial penalties incurred from protocol-level slashing events during validation.",
+                  description:
+                    "Coverage for institutional node operators against financial penalties incurred from protocol-level slashing events during validation.",
                   id: "SLS-03",
                   featured: false,
                 },
                 {
                   title: "Crime Insurance",
-                  description: "First-party coverage protecting digital assets against theft, hacks, and unauthorized transfers from cold and hot storage environments.",
+                  description:
+                    "First-party coverage protecting digital assets against theft, hacks, and unauthorized transfers from cold and hot storage environments.",
                   id: "CRM-04",
                   featured: false,
                 },
               ].map((product, i) => (
                 <div
                   key={i}
-                  className="p-8 group transition-all"
+                  className="p-8 group transition-colors hover:bg-white/[0.03]"
                   style={{
-                    background: product.featured
-                      ? "rgba(6,182,212,0.04)"
-                      : "rgba(255,255,255,0.02)",
+                    background: product.featured ? "rgba(6,182,212,0.04)" : "rgba(255,255,255,0.02)",
                     backdropFilter: "blur(24px)",
                     WebkitBackdropFilter: "blur(24px)",
                     borderLeft: product.featured ? "2px solid rgba(6,182,212,0.3)" : undefined,
@@ -155,7 +167,10 @@ export function VariantB() {
                     </span>
                   </div>
                   <p className="text-sm text-slate-400 leading-relaxed max-w-sm mb-6">{product.description}</p>
-                  <a href="#" className="inline-flex items-center text-sm font-semibold text-slate-50 hover:text-cyan-400 transition-colors">
+                  <a
+                    href="#"
+                    className="inline-flex items-center text-sm font-semibold text-slate-50 hover:text-cyan-400 transition-colors"
+                  >
                     Request Spec <ChevronRight className="h-4 w-4 ml-1" />
                   </a>
                 </div>
@@ -167,7 +182,10 @@ export function VariantB() {
         {/* Why Chainproof Section */}
         <section className="py-20 px-6 border-b border-white/[0.06]">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-50 mb-12 tracking-tight" style={{ fontFeatureSettings: "'kern' 1" }}>
+            <h2
+              className="text-3xl font-bold text-slate-50 mb-12 tracking-tight"
+              style={{ fontFeatureSettings: "'kern' 1" }}
+            >
               Infrastructure & Compliance
             </h2>
 
@@ -228,7 +246,10 @@ export function VariantB() {
             >
               <div
                 className="grid grid-cols-12 gap-4 p-4 border-b text-xs font-semibold text-slate-500 uppercase tracking-wider"
-                style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.03)" }}
+                style={{
+                  borderColor: "rgba(255,255,255,0.06)",
+                  background: "rgba(255,255,255,0.03)",
+                }}
               >
                 <div className="col-span-5 md:col-span-6">Role</div>
                 <div className="col-span-4 md:col-span-3">Department</div>
@@ -245,12 +266,10 @@ export function VariantB() {
                   <a
                     key={i}
                     href="#"
-                    className="grid grid-cols-12 gap-4 p-4 transition-colors items-center group"
+                    className="grid grid-cols-12 gap-4 p-4 items-center group transition-colors hover:bg-white/[0.03]"
                     style={{
                       borderTop: i > 0 ? "0.5px solid rgba(255,255,255,0.06)" : undefined,
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.03)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = "")}
                   >
                     <div className="col-span-5 md:col-span-6 font-medium text-slate-300 group-hover:text-cyan-400 transition-colors">
                       {job.title}
@@ -272,7 +291,8 @@ export function VariantB() {
           <div
             className="absolute top-0 right-0 w-1/2 h-full pointer-events-none"
             style={{
-              background: "radial-gradient(ellipse at right top, rgba(6,182,212,0.08) 0%, transparent 60%)",
+              background:
+                "radial-gradient(ellipse at right top, rgba(6,182,212,0.08) 0%, transparent 60%)",
             }}
           />
 
@@ -284,7 +304,9 @@ export function VariantB() {
               >
                 Ready to secure your protocol?
               </h2>
-              <p className="text-lg text-slate-400">Speak with our risk specialists to design a custom coverage program.</p>
+              <p className="text-lg text-slate-400">
+                Speak with our risk specialists to design a custom coverage program.
+              </p>
             </div>
 
             <div className="flex-shrink-0 flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
