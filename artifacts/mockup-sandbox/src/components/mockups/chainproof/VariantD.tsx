@@ -2,43 +2,48 @@ import React from "react";
 import { ShieldCheck, ArrowRight, Activity, Shield, FileText, Menu, MapPin, Briefcase } from "lucide-react";
 import { ChainproofFooter } from "./_shared/ChainproofLayout";
 
-const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='1'/></svg>")`;
+const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
-const GRID = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/></svg>")`;
+const GRID = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='0.5'/></svg>")`;
 
-const glassSky = {
-  background:
-    "linear-gradient(rgba(8,8,8,0.65), rgba(8,8,8,0.65)) padding-box, linear-gradient(135deg, rgba(125,211,252,0.22) 0%, rgba(255,255,255,0.04) 45%, rgba(125,211,252,0.1) 100%) border-box",
-  border: "1px solid transparent",
-  backdropFilter: "blur(40px)",
-  WebkitBackdropFilter: "blur(40px)",
+const glassCard = {
+  background: "rgba(255,255,255,0.05)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 0.5px rgba(255,255,255,0.08)",
+  backdropFilter: "blur(50px)",
+  WebkitBackdropFilter: "blur(50px)",
 } as const;
 
-const glassNeutral = {
-  background:
-    "linear-gradient(rgba(8,8,8,0.6), rgba(8,8,8,0.6)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.1) 100%) border-box",
-  border: "1px solid transparent",
-  backdropFilter: "blur(40px)",
-  WebkitBackdropFilter: "blur(40px)",
+const glassCardBlue = {
+  background: "rgba(255,255,255,0.05)",
+  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.28), 0 0 0 0.5px rgba(77,218,255,0.12)",
+  backdropFilter: "blur(50px)",
+  WebkitBackdropFilter: "blur(50px)",
+} as const;
+
+const glassNav = {
+  background: "rgba(0,0,0,0.55)",
+  borderBottom: "0.5px solid rgba(255,255,255,0.07)",
+  backdropFilter: "blur(24px)",
+  WebkitBackdropFilter: "blur(24px)",
+} as const;
+
+const glassButton = {
+  background: "rgba(255,255,255,0.05)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 0.5px rgba(255,255,255,0.1)",
+  backdropFilter: "blur(50px)",
+  WebkitBackdropFilter: "blur(50px)",
 } as const;
 
 export function VariantD() {
   return (
-    <div className="min-h-screen bg-[#080808] text-white selection:bg-sky-500/30 font-sans">
-      {/* Navigation — Liquid Glass */}
+    <div className="min-h-screen bg-[#000000] text-white selection:bg-cyan-500/30 font-sans">
+      {/* Navigation */}
       <nav
         className="sticky top-0 z-50 w-full px-6 py-5 md:px-10 flex items-center justify-between"
-        style={{
-          background:
-            "linear-gradient(rgba(8,8,8,0.55), rgba(8,8,8,0.55)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.08) 100%) border-box",
-          border: "0 solid transparent",
-          borderBottom: "0.5px solid rgba(255,255,255,0.07)",
-          backdropFilter: "blur(24px)",
-          WebkitBackdropFilter: "blur(24px)",
-        }}
+        style={glassNav}
       >
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-6 h-6 text-sky-300" strokeWidth={2} />
+          <ShieldCheck className="w-6 h-6 text-[#4DDAFF]" strokeWidth={2} />
           <span className="text-xl font-bold tracking-tight text-white uppercase">Chainproof</span>
         </div>
 
@@ -50,8 +55,8 @@ export function VariantD() {
 
         <div className="hidden md:flex">
           <button
-            className="px-5 py-2.5 rounded-full text-sm font-medium transition-colors uppercase tracking-wide text-zinc-300 hover:bg-white/[0.06]"
-            style={glassSky}
+            className="px-5 py-2.5 rounded-full text-sm font-medium uppercase tracking-wide text-zinc-300 hover:text-white transition-colors"
+            style={glassButton}
           >
             Get in touch
           </button>
@@ -64,50 +69,62 @@ export function VariantD() {
 
       {/* Hero Section */}
       <main className="px-6 md:px-10 pt-10 pb-24 max-w-[1600px] mx-auto relative overflow-hidden">
-        {/* SVG grid overlay */}
+        {/* SVG grid — 3% opacity, only visible at light-leak intersections */}
         <div
           className="absolute inset-0 pointer-events-none z-0"
           style={{ backgroundImage: GRID, backgroundSize: "60px 60px" }}
         />
 
-        {/* Light leak 1 — upper left, primary sky */}
+        {/* Light leak 1 — #0052FF, deep blue, upper-left, directional as if from behind UI */}
         <div
-          className="absolute -top-40 -left-20 w-[900px] h-[700px] pointer-events-none z-[1]"
+          className="absolute pointer-events-none z-[1]"
           style={{
-            background: "radial-gradient(ellipse at 25% 20%, rgba(125,211,252,0.2) 0%, transparent 55%)",
+            top: "-200px",
+            left: "-100px",
+            width: "1000px",
+            height: "800px",
+            background: "radial-gradient(ellipse at 20% 15%, rgba(0,82,255,0.38) 0%, rgba(0,82,255,0.12) 35%, transparent 65%)",
+            filter: "blur(60px)",
+          }}
+        />
+        {/* Light leak 2 — #4DDAFF, bright cyan, upper-right edge, crossing the blue */}
+        <div
+          className="absolute pointer-events-none z-[1]"
+          style={{
+            top: "-120px",
+            right: "-80px",
+            width: "800px",
+            height: "600px",
+            background: "radial-gradient(ellipse at 80% 10%, rgba(77,218,255,0.28) 0%, rgba(77,218,255,0.07) 40%, transparent 65%)",
             filter: "blur(80px)",
           }}
         />
-        {/* Light leak 2 — upper right, softer */}
+        {/* Light leak 3 — subtle blue ambient wash, lower center */}
         <div
-          className="absolute -top-20 right-0 w-[600px] h-[500px] pointer-events-none z-[1]"
+          className="absolute pointer-events-none z-[1]"
           style={{
-            background: "radial-gradient(ellipse at 75% 25%, rgba(56,189,248,0.08) 0%, transparent 55%)",
+            bottom: "0px",
+            left: "20%",
+            width: "900px",
+            height: "350px",
+            background: "radial-gradient(ellipse at 40% 100%, rgba(0,82,255,0.1) 0%, transparent 60%)",
             filter: "blur(100px)",
           }}
         />
-        {/* Light leak 3 — bottom center ambient */}
-        <div
-          className="absolute bottom-0 left-1/3 w-[800px] h-[400px] pointer-events-none z-[1]"
-          style={{
-            background: "radial-gradient(ellipse at 40% 85%, rgba(125,211,252,0.06) 0%, transparent 55%)",
-            filter: "blur(120px)",
-          }}
-        />
 
-        {/* Grain overlay */}
+        {/* Film-stock grain overlay — low-frequency, coarse */}
         <div
           className="absolute inset-0 pointer-events-none z-20"
-          style={{ backgroundImage: GRAIN, opacity: 0.045, mixBlendMode: "overlay" }}
+          style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
         />
 
+        {/* Headline */}
         <div className="mb-12 relative z-10">
           <h1
             className="text-[60px] md:text-[100px] lg:text-[120px] leading-[0.9] font-bold tracking-tighter text-[#7DD3FC] max-w-[1400px]"
             style={{
               fontFeatureSettings: "'kern' 1",
-              textShadow:
-                "0 0 60px rgba(125,211,252,0.12), 0 0 120px rgba(125,211,252,0.06)",
+              textShadow: "0 0 20px rgba(77,218,255,0.3)",
             }}
           >
             Insurance built for the onchain economy.
@@ -132,18 +149,18 @@ export function VariantD() {
               </button>
               <button
                 className="px-8 py-4 rounded-full font-semibold text-white transition-colors hover:bg-white/[0.06]"
-                style={glassNeutral}
+                style={glassButton}
               >
                 Read the Docs
               </button>
             </div>
           </div>
 
-          {/* Right Column Stats — Gradient-border glass cards */}
+          {/* Right Column Stats — high-refraction glass cards */}
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div
-              className="p-8 flex flex-col justify-between aspect-[4/3] md:aspect-auto"
-              style={glassSky}
+              className="p-8 flex flex-col justify-between aspect-[4/3] md:aspect-auto rounded-sm"
+              style={glassCardBlue}
             >
               <div>
                 <span className="text-zinc-400 font-medium text-sm tracking-widest uppercase">Capacity</span>
@@ -159,7 +176,7 @@ export function VariantD() {
               </div>
             </div>
             <div className="grid grid-rows-2 gap-4">
-              <div className="p-6 flex flex-col justify-between" style={glassSky}>
+              <div className="p-6 flex flex-col justify-between rounded-sm" style={glassCard}>
                 <span className="text-zinc-400 font-medium text-sm tracking-widest uppercase mb-4">Regulation</span>
                 <div
                   className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
@@ -168,7 +185,7 @@ export function VariantD() {
                   BMA Regulated
                 </div>
               </div>
-              <div className="p-6 flex flex-col justify-between" style={glassSky}>
+              <div className="p-6 flex flex-col justify-between rounded-sm" style={glassCard}>
                 <span className="text-zinc-400 font-medium text-sm tracking-widest uppercase mb-4">Products</span>
                 <div
                   className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
@@ -185,7 +202,7 @@ export function VariantD() {
       {/* Protocols Grid */}
       <section
         className="px-6 md:px-10 py-24 border-y"
-        style={{ background: "#060606", borderColor: "rgba(255,255,255,0.06)" }}
+        style={{ background: "#050505", borderColor: "rgba(255,255,255,0.06)" }}
       >
         <div className="max-w-[1600px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
@@ -203,17 +220,17 @@ export function VariantD() {
           <div
             className="grid grid-cols-2 md:grid-cols-4 gap-px"
             style={{
-              background: "rgba(255,255,255,0.06)",
+              background: "rgba(255,255,255,0.05)",
               border: "0.5px solid rgba(255,255,255,0.06)",
             }}
           >
             {["Ethereum", "Solana", "Arbitrum", "Avalanche", "Base", "Polygon", "Optimism", "Sui"].map((chain) => (
               <div
                 key={chain}
-                className="aspect-[2/1] flex items-center justify-center p-6 group transition-colors bg-[#080808] hover:bg-[#0d0d0d]"
+                className="aspect-[2/1] flex items-center justify-center p-6 group transition-colors bg-[#000000] hover:bg-[#0a0a0a]"
               >
                 <span
-                  className="text-2xl font-bold tracking-tight text-zinc-400 group-hover:text-white transition-colors"
+                  className="text-2xl font-bold tracking-tight text-zinc-500 group-hover:text-white transition-colors"
                   style={{ fontFeatureSettings: "'kern' 1" }}
                 >
                   {chain}
@@ -233,24 +250,23 @@ export function VariantD() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Featured Line — sky-tinted gradient border */}
+            {/* Featured Line */}
             <div
-              className="md:col-span-3 lg:col-span-2 p-10 md:p-16 relative overflow-hidden group"
+              className="md:col-span-3 lg:col-span-2 p-10 md:p-16 relative overflow-hidden group rounded-sm"
               style={{
-                background:
-                  "linear-gradient(rgba(8,8,8,0.65), rgba(8,8,8,0.65)) padding-box, linear-gradient(135deg, rgba(125,211,252,0.4) 0%, rgba(125,211,252,0.06) 50%, rgba(255,255,255,0.14) 100%) border-box",
-                border: "1px solid transparent",
-                backdropFilter: "blur(40px)",
-                WebkitBackdropFilter: "blur(40px)",
+                background: "rgba(255,255,255,0.05)",
+                boxShadow: "inset 0 1px 0 rgba(77,218,255,0.35), 0 0 0 0.5px rgba(77,218,255,0.14)",
+                backdropFilter: "blur(50px)",
+                WebkitBackdropFilter: "blur(50px)",
               }}
             >
               <div className="absolute top-0 right-0 p-8 opacity-10">
-                <Shield className="w-64 h-64 text-sky-300" />
+                <Shield className="w-64 h-64 text-[#4DDAFF]" />
               </div>
               <div className="relative z-10 h-full flex flex-col justify-between min-h-[300px]">
                 <div
-                  className="inline-block px-3 py-1 text-sky-400 text-xs font-bold uppercase tracking-wider mb-8 w-fit"
-                  style={glassSky}
+                  className="inline-block px-3 py-1 text-[#4DDAFF] text-xs font-bold uppercase tracking-wider mb-8 w-fit rounded-sm"
+                  style={glassCardBlue}
                 >
                   Flagship Product
                 </div>
@@ -265,7 +281,7 @@ export function VariantD() {
                     Protecting institutional deposits in smart contracts, exchanges, and custodians against hacks,
                     exploits, and technical failures.
                   </p>
-                  <a href="#" className="inline-flex items-center gap-2 text-sky-400 font-semibold hover:text-sky-300 transition-colors">
+                  <a href="#" className="inline-flex items-center gap-2 text-[#4DDAFF] font-semibold hover:text-white transition-colors">
                     View coverage details <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -274,8 +290,8 @@ export function VariantD() {
 
             <div className="flex flex-col gap-6">
               <div
-                className="p-8 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.03]"
-                style={glassNeutral}
+                className="p-8 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.03] rounded-sm"
+                style={glassCard}
               >
                 <h3
                   className="text-2xl font-bold text-white tracking-tight mb-4"
@@ -286,14 +302,14 @@ export function VariantD() {
                 <p className="text-zinc-400 mb-8">
                   Directors and Officers liability coverage specifically tailored for DAO contributors and web3 founders.
                 </p>
-                <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-sky-400 transition-colors text-sm">
+                <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-[#4DDAFF] transition-colors text-sm">
                   Learn more <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
 
               <div
-                className="p-8 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.03]"
-                style={glassNeutral}
+                className="p-8 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.03] rounded-sm"
+                style={glassCard}
               >
                 <h3
                   className="text-2xl font-bold text-white tracking-tight mb-4"
@@ -304,7 +320,7 @@ export function VariantD() {
                 <p className="text-zinc-400 mb-8">
                   Protection for validators and staking providers against unintended slashing penalties.
                 </p>
-                <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-sky-400 transition-colors text-sm">
+                <a href="#" className="inline-flex items-center gap-2 text-white font-medium group-hover:text-[#4DDAFF] transition-colors text-sm">
                   Learn more <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -316,7 +332,7 @@ export function VariantD() {
       {/* Pillars */}
       <section
         className="px-6 md:px-10 py-32 border-y"
-        style={{ background: "#060606", borderColor: "rgba(255,255,255,0.06)" }}
+        style={{ background: "#050505", borderColor: "rgba(255,255,255,0.06)" }}
       >
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24">
@@ -340,9 +356,9 @@ export function VariantD() {
               <div key={i}>
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mb-8"
-                  style={glassSky}
+                  style={glassCardBlue}
                 >
-                  <Icon className="w-5 h-5 text-sky-400" />
+                  <Icon className="w-5 h-5 text-[#4DDAFF]" />
                 </div>
                 <h3
                   className="text-2xl font-bold text-white mb-4 tracking-tight"
@@ -371,7 +387,7 @@ export function VariantD() {
           </p>
         </div>
 
-        <div className="overflow-hidden" style={glassNeutral}>
+        <div className="overflow-hidden rounded-sm" style={glassCard}>
           {[
             { role: "Senior Risk Actuary", dept: "Underwriting", loc: "Remote (US/UK)", type: "Full-time" },
             { role: "Smart Contract Engineer", dept: "Engineering", loc: "Remote", type: "Full-time" },
@@ -388,7 +404,7 @@ export function VariantD() {
             >
               <div>
                 <h3
-                  className="text-xl font-bold text-white group-hover:text-sky-400 transition-colors mb-2 tracking-tight"
+                  className="text-xl font-bold text-white group-hover:text-[#4DDAFF] transition-colors mb-2 tracking-tight"
                   style={{ fontFeatureSettings: "'kern' 1" }}
                 >
                   {job.role}
@@ -405,10 +421,10 @@ export function VariantD() {
               <div className="mt-4 sm:mt-0 flex items-center gap-4">
                 <span className="text-zinc-400 text-sm hidden sm:block">{job.type}</span>
                 <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center group-hover:bg-sky-500/10 transition-colors"
+                  className="w-10 h-10 rounded-full flex items-center justify-center group-hover:bg-cyan-500/10 transition-colors"
                   style={{ border: "0.5px solid rgba(255,255,255,0.1)" }}
                 >
-                  <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-sky-400" />
+                  <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-[#4DDAFF]" />
                 </div>
               </div>
             </a>
@@ -419,20 +435,18 @@ export function VariantD() {
       {/* CTA Section */}
       <section className="px-6 md:px-10 py-32 mb-12">
         <div
-          className="max-w-[1600px] mx-auto p-12 md:p-24 text-center relative overflow-hidden"
+          className="max-w-[1600px] mx-auto p-12 md:p-24 text-center relative overflow-hidden rounded-sm"
           style={{
-            background:
-              "linear-gradient(rgba(8,8,8,0.7), rgba(8,8,8,0.7)) padding-box, linear-gradient(135deg, rgba(125,211,252,0.3) 0%, rgba(255,255,255,0.04) 50%, rgba(125,211,252,0.14) 100%) border-box",
-            border: "1px solid transparent",
-            backdropFilter: "blur(40px)",
-            WebkitBackdropFilter: "blur(40px)",
+            background: "rgba(255,255,255,0.05)",
+            boxShadow: "inset 0 1px 0 rgba(77,218,255,0.3), 0 0 0 0.5px rgba(77,218,255,0.1)",
+            backdropFilter: "blur(50px)",
+            WebkitBackdropFilter: "blur(50px)",
           }}
         >
-          {/* CTA glow accent */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              background: "radial-gradient(ellipse at 50% 0%, rgba(125,211,252,0.08) 0%, transparent 60%)",
+              background: "radial-gradient(ellipse at 50% 0%, rgba(0,82,255,0.14) 0%, transparent 65%)",
             }}
           />
           <div className="relative z-10">
@@ -446,7 +460,7 @@ export function VariantD() {
               Get comprehensive coverage backed by regulated institutional capital. Speak with our underwriting team
               today.
             </p>
-            <button className="px-8 py-4 rounded-full bg-sky-400 text-[#080808] font-bold text-lg hover:bg-sky-300 transition-colors">
+            <button className="px-8 py-4 rounded-full bg-[#4DDAFF] text-[#000000] font-bold text-lg hover:bg-white transition-colors">
               Contact Underwriting
             </button>
           </div>
@@ -454,7 +468,7 @@ export function VariantD() {
       </section>
 
       <ChainproofFooter
-        bgClass="bg-[#060606]"
+        bgClass="bg-[#050505]"
         borderClass="border-white/[0.06]"
         textClass="text-zinc-400"
         linkClass="text-zinc-400 hover:text-white transition-colors"
