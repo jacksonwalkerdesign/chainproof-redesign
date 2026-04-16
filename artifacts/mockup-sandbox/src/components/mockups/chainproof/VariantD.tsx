@@ -108,7 +108,7 @@ export function VariantD() {
               }}
             >
               <div>
-                <span className="text-zinc-500 font-medium text-sm tracking-widest uppercase">Capacity</span>
+                <span className="text-zinc-400 font-medium text-sm tracking-widest uppercase">Capacity</span>
               </div>
               <div>
                 <div
@@ -130,7 +130,7 @@ export function VariantD() {
                   border: "0.5px solid rgba(255,255,255,0.09)",
                 }}
               >
-                <span className="text-zinc-500 font-medium text-sm tracking-widest uppercase mb-4">Regulation</span>
+                <span className="text-zinc-400 font-medium text-sm tracking-widest uppercase mb-4">Regulation</span>
                 <div
                   className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
                   style={{ fontFeatureSettings: "'kern' 1" }}
@@ -147,7 +147,7 @@ export function VariantD() {
                   border: "0.5px solid rgba(255,255,255,0.09)",
                 }}
               >
-                <span className="text-zinc-500 font-medium text-sm tracking-widest uppercase mb-4">Products</span>
+                <span className="text-zinc-400 font-medium text-sm tracking-widest uppercase mb-4">Products</span>
                 <div
                   className="text-3xl lg:text-4xl font-bold text-white tracking-tight"
                   style={{ fontFeatureSettings: "'kern' 1" }}
@@ -191,7 +191,7 @@ export function VariantD() {
                 className="aspect-[2/1] flex items-center justify-center p-6 group transition-colors bg-[#0d0d0d] hover:bg-[#111]"
               >
                 <span
-                  className="text-2xl font-bold tracking-tight text-zinc-600 group-hover:text-white transition-colors"
+                  className="text-2xl font-bold tracking-tight text-zinc-400 group-hover:text-white transition-colors"
                   style={{ fontFeatureSettings: "'kern' 1" }}
                 >
                   {chain}
@@ -396,7 +396,7 @@ export function VariantD() {
                 >
                   {job.role}
                 </h3>
-                <div className="flex items-center gap-4 text-zinc-500 text-sm">
+                <div className="flex items-center gap-4 text-zinc-400 text-sm">
                   <span className="flex items-center gap-1.5">
                     <Briefcase className="w-4 h-4" /> {job.dept}
                   </span>
@@ -448,8 +448,8 @@ export function VariantD() {
       <ChainproofFooter
         bgClass="bg-[#0a0a0a]"
         borderClass="border-white/[0.06]"
-        textClass="text-zinc-500"
-        linkClass="text-zinc-500 hover:text-white transition-colors"
+        textClass="text-zinc-400"
+        linkClass="text-zinc-400 hover:text-white transition-colors"
         logoClass="text-zinc-400"
       />
     </div>

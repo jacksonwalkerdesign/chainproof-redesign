@@ -88,7 +88,7 @@ export function VariantB() {
                 >
                   <stat.icon className="h-5 w-5 text-cyan-500" />
                   <span className="text-2xl font-bold text-slate-50 mt-2 tracking-tight">{stat.value}</span>
-                  <span className="text-xs text-slate-500 uppercase tracking-wider font-semibold">{stat.label}</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">{stat.label}</span>
                 </div>
               ))}
             </div>
@@ -162,7 +162,7 @@ export function VariantB() {
                       {product.title}
                     </h3>
                     <span
-                      className="text-xs font-mono text-slate-600 px-2 py-1 rounded"
+                      className="text-xs font-mono text-slate-400 px-2 py-1 rounded"
                       style={{
                         background: "rgba(255,255,255,0.04)",
                         border: "0.5px solid rgba(255,255,255,0.1)",
@@ -250,7 +250,7 @@ export function VariantB() {
               }}
             >
               <div
-                className="grid grid-cols-12 gap-4 p-4 border-b text-xs font-semibold text-slate-500 uppercase tracking-wider"
+                className="grid grid-cols-12 gap-4 p-4 border-b text-xs font-semibold text-slate-400 uppercase tracking-wider"
                 style={{
                   borderColor: "rgba(255,255,255,0.06)",
                   background: "rgba(255,255,255,0.03)",
@@ -279,8 +279,8 @@ export function VariantB() {
                     <div className="col-span-5 md:col-span-6 font-medium text-slate-300 group-hover:text-cyan-400 transition-colors">
                       {job.title}
                     </div>
-                    <div className="col-span-4 md:col-span-3 text-sm text-slate-500">{job.dept}</div>
-                    <div className="col-span-3 md:col-span-3 text-sm text-slate-500 flex justify-between items-center">
+                    <div className="col-span-4 md:col-span-3 text-sm text-slate-400">{job.dept}</div>
+                    <div className="col-span-3 md:col-span-3 text-sm text-slate-400 flex justify-between items-center">
                       {job.loc}
                       <ArrowRight className="h-4 w-4 text-slate-700 group-hover:text-cyan-400 opacity-0 group-hover:opacity-100 transition-all hidden md:block" />
                     </div>
@@ -338,9 +338,9 @@ export function VariantB() {
       <ChainproofFooter
         bgClass="bg-slate-950"
         borderClass="border-white/[0.06]"
-        textClass="text-slate-600"
-        linkClass="text-slate-500 hover:text-cyan-400 transition-colors"
-        logoClass="text-slate-600"
+        textClass="text-slate-400"
+        linkClass="text-slate-400 hover:text-cyan-400 transition-colors"
+        logoClass="text-slate-400"
       />
     </div>
   );

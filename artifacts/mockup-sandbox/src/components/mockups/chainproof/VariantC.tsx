@@ -105,13 +105,13 @@ export function VariantC() {
                 <div className="w-1.5 h-1.5 bg-white rounded-full" />
               </span>
               Introducing DeFi Deposit Insurance
-              <span className="mx-1 text-gray-500">·</span>
+              <span className="mx-1 text-gray-400">·</span>
               <span className="flex items-center text-white hover:underline">
                 Learn more <ChevronRight className="w-3 h-3 ml-1" />
               </span>
             </div>
 
-            <p className="font-mono text-[10px] md:text-xs text-gray-500 tracking-wider">
+            <p className="font-mono text-[10px] md:text-xs text-gray-400 tracking-wider">
               REGULATED BY THE BERMUDA MONETARY AUTHORITY &nbsp;·&nbsp; BERMUDA &nbsp;·&nbsp; EST. 2022
             </p>
           </div>
@@ -203,7 +203,7 @@ export function VariantC() {
                 <h3 className="mb-3 text-lg font-medium text-gray-200 group-hover:text-white transition-colors tracking-tight">
                   {title}
                 </h3>
-                <p className="text-sm text-gray-500 leading-relaxed mb-8 flex-grow group-hover:text-gray-400 transition-colors">
+                <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow group-hover:text-gray-300 transition-colors">
                   {body}
                 </p>
               </div>
@@ -279,7 +279,7 @@ export function VariantC() {
                     {job.role}
                   </h4>
                 </div>
-                <div className="flex items-center gap-6 text-sm text-gray-500 font-medium">
+                <div className="flex items-center gap-6 text-sm text-gray-400 font-medium">
                   <span className="w-24">{job.dept}</span>
                   <span className="w-32 text-right">{job.loc}</span>
                 </div>
@@ -328,7 +328,7 @@ export function VariantC() {
       <ChainproofFooter
         bgClass="bg-black"
         borderClass="border-white/[0.06]"
-        textClass="text-gray-500"
+        textClass="text-gray-400"
         linkClass="text-gray-400 hover:text-white transition-colors"
         logoClass="text-white"
       />
