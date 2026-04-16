@@ -47,32 +47,48 @@ export function VariantB() {
         {/* Hero Section */}
         <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden">
 
-          {/* Hero background image — fills the section */}
+          {/* Hero background image — covers full section */}
           <div
             className="absolute inset-0 pointer-events-none z-0"
             style={{
               backgroundImage: `url(${heroBg})`,
               backgroundSize: "cover",
-              backgroundPosition: "center",
+              backgroundPosition: "left center",
               backgroundRepeat: "no-repeat",
             }}
           />
 
-          {/* Dots overlay — mix-blend-mode screen makes black transparent, white dots show */}
+          {/* Bottom fade — blends image edge into page background */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-[1]"
+            style={{
+              background: "linear-gradient(to bottom, transparent 0%, #000000 100%)",
+            }}
+          />
+
+          {/* Scrim — semi-transparent dark layer for text legibility */}
           <div
             className="absolute inset-0 pointer-events-none z-[2]"
             style={{
-              backgroundImage: `url(${dotsOverlay})`,
-              backgroundSize: "auto",
-              backgroundRepeat: "repeat",
-              opacity: 0.18,
+              background: "linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.2) 100%)",
+            }}
+          />
+
+          {/* Dots overlay — img element so mix-blend-mode blends against all rendered layers */}
+          <img
+            src={dotsOverlay}
+            alt=""
+            className="absolute inset-0 w-full h-full pointer-events-none z-[3]"
+            style={{
+              objectFit: "fill",
+              opacity: 0.45,
               mixBlendMode: "screen",
             }}
           />
 
           {/* Film-stock grain on top */}
           <div
-            className="absolute inset-0 pointer-events-none z-[3]"
+            className="absolute inset-0 pointer-events-none z-[4]"
             style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
           />
 
