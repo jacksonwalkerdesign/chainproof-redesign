@@ -7,10 +7,15 @@ export function VariantB() {
     <div className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
       <ChainproofNav
         bgClass="bg-slate-950/40"
-        borderClass="border-white/[0.06]"
+        borderClass=""
         linkClass="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors"
         ctaClass="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded border-0 text-sm px-5 py-2"
         logoAccentClass="text-cyan-500"
+        navStyle={{
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          borderBottom: "0.5px solid rgba(255,255,255,0.06)",
+        }}
       />
 
       <main>

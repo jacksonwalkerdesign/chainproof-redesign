@@ -7,6 +7,7 @@ export interface ChainproofNavProps {
   linkClass?: string;
   ctaClass?: string;
   logoAccentClass?: string;
+  navStyle?: React.CSSProperties;
 }
 
 export function ChainproofNav({
@@ -15,9 +16,10 @@ export function ChainproofNav({
   linkClass = "text-slate-300 hover:text-white uppercase tracking-wide text-xs font-semibold",
   ctaClass = "border-slate-700 hover:bg-slate-800 text-white rounded-none uppercase tracking-wider text-xs px-6 py-2 font-semibold",
   logoAccentClass = "text-blue-500",
+  navStyle,
 }: ChainproofNavProps) {
   return (
-    <nav className={`sticky top-0 z-50 border-b ${borderClass} ${bgClass} backdrop-blur-xl`}>
+    <nav className={`sticky top-0 z-50 border-b ${borderClass} ${bgClass} backdrop-blur-xl`} style={navStyle}>
       <div className="container mx-auto px-6 h-20 flex items-center justify-between max-w-6xl">
         <div className="flex items-center gap-2">
           <ShieldCheck className={`w-7 h-7 ${logoAccentClass}`} strokeWidth={2} />
