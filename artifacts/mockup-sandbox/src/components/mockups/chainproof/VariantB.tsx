@@ -2,11 +2,31 @@ import React from "react";
 import { ArrowRight, Activity, Shield, Lock, Fingerprint, ChevronRight, Mail } from "lucide-react";
 import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 
+const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='1'/></svg>")`;
+
+const GRID = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/></svg>")`;
+
+const glassCyan = {
+  background:
+    "linear-gradient(rgba(5,8,16,0.65), rgba(5,8,16,0.65)) padding-box, linear-gradient(135deg, rgba(6,182,212,0.25) 0%, rgba(255,255,255,0.04) 45%, rgba(6,182,212,0.12) 100%) border-box",
+  border: "1px solid transparent",
+  backdropFilter: "blur(40px)",
+  WebkitBackdropFilter: "blur(40px)",
+} as const;
+
+const glassNeutral = {
+  background:
+    "linear-gradient(rgba(5,8,16,0.55), rgba(5,8,16,0.55)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.1) 100%) border-box",
+  border: "1px solid transparent",
+  backdropFilter: "blur(40px)",
+  WebkitBackdropFilter: "blur(40px)",
+} as const;
+
 export function VariantB() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
+    <div className="min-h-screen bg-[#050810] text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
       <ChainproofNav
-        bgClass="bg-slate-950/40"
+        bgClass="bg-[#050810]/40"
         borderClass=""
         linkClass="text-slate-400 hover:text-cyan-400 text-sm font-medium transition-colors"
         ctaClass="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded border-0 text-sm px-5 py-2"
@@ -21,23 +41,41 @@ export function VariantB() {
       <main>
         {/* Hero Section */}
         <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden">
-          {/* Static atmospheric deep navy gradient */}
+          {/* SVG grid — shows only where light leaks illuminate it */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none z-0"
+            style={{ backgroundImage: GRID, backgroundSize: "60px 60px" }}
+          />
+
+          {/* Light leak 1 — upper left, primary cyan */}
+          <div
+            className="absolute -top-40 -left-20 w-[800px] h-[600px] pointer-events-none z-[1]"
             style={{
-              background:
-                "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(8,20,40,1) 0%, rgba(2,8,20,1) 100%)",
+              background: "radial-gradient(ellipse at 25% 25%, rgba(6,182,212,0.18) 0%, transparent 60%)",
+              filter: "blur(80px)",
+            }}
+          />
+          {/* Light leak 2 — center right */}
+          <div
+            className="absolute top-1/4 right-0 w-[500px] h-[400px] pointer-events-none z-[1]"
+            style={{
+              background: "radial-gradient(ellipse at 80% 40%, rgba(6,182,212,0.08) 0%, transparent 55%)",
+              filter: "blur(100px)",
+            }}
+          />
+          {/* Light leak 3 — bottom center ambient */}
+          <div
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] pointer-events-none z-[1]"
+            style={{
+              background: "radial-gradient(ellipse at 50% 90%, rgba(6,182,212,0.06) 0%, transparent 60%)",
+              filter: "blur(120px)",
             }}
           />
 
-          {/* Static glow blob — blur(120px), ~33% opacity */}
+          {/* Grain overlay */}
           <div
-            className="absolute top-0 left-1/4 w-[700px] h-[500px] pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse at center, rgba(6,182,212,0.33) 0%, rgba(6,182,212,0.08) 50%, transparent 70%)",
-              filter: "blur(120px)",
-            }}
+            className="absolute inset-0 pointer-events-none z-20"
+            style={{ backgroundImage: GRAIN, opacity: 0.045, mixBlendMode: "overlay" }}
           />
 
           <div className="max-w-6xl mx-auto relative z-10">
@@ -48,44 +86,41 @@ export function VariantB() {
 
             <h1
               className="text-5xl md:text-7xl font-bold text-slate-50 tracking-tighter leading-tight mb-6 max-w-4xl"
-              style={{ fontFeatureSettings: "'kern' 1" }}
+              style={{
+                fontFeatureSettings: "'kern' 1",
+                textShadow:
+                  "0 0 20px rgba(6,182,212,0.65), 0 0 60px rgba(6,182,212,0.28), 0 0 120px rgba(6,182,212,0.1)",
+              }}
             >
               Institutional-grade crypto insurance.
             </h1>
 
             <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl leading-relaxed">
-              Deposit insurance and institutional-grade coverage for DeFi protocols and exchanges — from a regulated insurer purpose-built for digital assets.
+              Deposit insurance and institutional-grade coverage for DeFi protocols and exchanges — from a regulated
+              insurer purpose-built for digital assets.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mb-16">
               <button className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 px-6 py-3 rounded font-semibold transition-colors">
                 Explore Coverage
               </button>
-              <button className="px-6 py-3 rounded font-semibold border border-white/10 hover:border-white/20 hover:bg-white/[0.05] transition-colors text-slate-50">
+              <button
+                className="px-6 py-3 rounded font-semibold transition-colors text-slate-50 hover:bg-white/[0.05]"
+                style={glassNeutral}
+              >
                 View Underwriting Metrics
               </button>
             </div>
 
-            {/* Metrics Row — Liquid Glass */}
-            <div
-              className="grid grid-cols-2 md:grid-cols-4 gap-px rounded overflow-hidden"
-              style={{ background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.06)" }}
-            >
+            {/* Metrics Row — individual gradient-border glass cards */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
                 { label: "Insurance Products", value: "4", icon: Activity },
                 { label: "Status", value: "Regulated Insurer", icon: Shield },
                 { label: "Architecture", value: "Web3 Native", icon: Lock },
                 { label: "Capacity", value: "$50M+", icon: Fingerprint },
               ].map((stat, i) => (
-                <div
-                  key={i}
-                  className="p-6 flex flex-col gap-2"
-                  style={{
-                    background: "rgba(255,255,255,0.03)",
-                    backdropFilter: "blur(24px)",
-                    WebkitBackdropFilter: "blur(24px)",
-                  }}
-                >
+                <div key={i} className="p-6 flex flex-col gap-2 rounded" style={glassCyan}>
                   <stat.icon className="h-5 w-5 text-cyan-500" />
                   <span className="text-2xl font-bold text-slate-50 mt-2 tracking-tight">{stat.value}</span>
                   <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">{stat.label}</span>
@@ -113,10 +148,7 @@ export function VariantB() {
               </button>
             </div>
 
-            <div
-              className="grid grid-cols-1 md:grid-cols-2 gap-px rounded overflow-hidden"
-              style={{ background: "rgba(255,255,255,0.06)", border: "0.5px solid rgba(255,255,255,0.06)" }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 {
                   title: "Deposit Insurance",
@@ -149,13 +181,18 @@ export function VariantB() {
               ].map((product, i) => (
                 <div
                   key={i}
-                  className="p-8 group transition-colors hover:bg-white/[0.03]"
-                  style={{
-                    background: product.featured ? "rgba(6,182,212,0.04)" : "rgba(255,255,255,0.02)",
-                    backdropFilter: "blur(24px)",
-                    WebkitBackdropFilter: "blur(24px)",
-                    borderLeft: product.featured ? "2px solid rgba(6,182,212,0.3)" : undefined,
-                  }}
+                  className="p-8 rounded group transition-colors hover:bg-white/[0.02]"
+                  style={
+                    product.featured
+                      ? {
+                          background:
+                            "linear-gradient(rgba(5,8,16,0.6), rgba(5,8,16,0.6)) padding-box, linear-gradient(135deg, rgba(6,182,212,0.4) 0%, rgba(6,182,212,0.06) 50%, rgba(255,255,255,0.12) 100%) border-box",
+                          border: "1px solid transparent",
+                          backdropFilter: "blur(40px)",
+                          WebkitBackdropFilter: "blur(40px)",
+                        }
+                      : glassNeutral
+                  }
                 >
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="text-xl font-bold text-cyan-400 group-hover:text-cyan-300 transition-colors tracking-tight">
@@ -215,12 +252,7 @@ export function VariantB() {
                 <div key={i} className="space-y-4">
                   <div
                     className="h-10 w-10 rounded flex items-center justify-center"
-                    style={{
-                      background: "rgba(255,255,255,0.04)",
-                      border: "0.5px solid rgba(255,255,255,0.1)",
-                      backdropFilter: "blur(24px)",
-                      WebkitBackdropFilter: "blur(24px)",
-                    }}
+                    style={glassCyan}
                   >
                     <Icon className="h-5 w-5 text-cyan-500" />
                   </div>
@@ -240,15 +272,7 @@ export function VariantB() {
               <p className="text-slate-400">Join our engineering and actuarial teams.</p>
             </div>
 
-            <div
-              className="rounded overflow-hidden"
-              style={{
-                background: "rgba(255,255,255,0.02)",
-                border: "0.5px solid rgba(255,255,255,0.08)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-              }}
-            >
+            <div className="rounded overflow-hidden" style={glassNeutral}>
               <div
                 className="grid grid-cols-12 gap-4 p-4 border-b text-xs font-semibold text-slate-400 uppercase tracking-wider"
                 style={{
@@ -296,8 +320,7 @@ export function VariantB() {
           <div
             className="absolute top-0 right-0 w-1/2 h-full pointer-events-none"
             style={{
-              background:
-                "radial-gradient(ellipse at right top, rgba(6,182,212,0.08) 0%, transparent 60%)",
+              background: "radial-gradient(ellipse at right top, rgba(6,182,212,0.08) 0%, transparent 60%)",
             }}
           />
 
@@ -320,12 +343,7 @@ export function VariantB() {
               </button>
               <div
                 className="flex items-center gap-2 text-slate-400 text-sm font-mono px-4 py-4 rounded w-full sm:w-auto justify-center"
-                style={{
-                  background: "rgba(255,255,255,0.03)",
-                  border: "0.5px solid rgba(255,255,255,0.08)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                }}
+                style={glassNeutral}
               >
                 <Mail className="h-4 w-4" />
                 inquiries@chainproof.co
@@ -336,7 +354,7 @@ export function VariantB() {
       </main>
 
       <ChainproofFooter
-        bgClass="bg-slate-950"
+        bgClass="bg-[#050810]"
         borderClass="border-white/[0.06]"
         textClass="text-slate-400"
         linkClass="text-slate-400 hover:text-cyan-400 transition-colors"

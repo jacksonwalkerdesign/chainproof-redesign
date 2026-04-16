@@ -3,6 +3,27 @@ import { motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, ChevronRight, Lock, Shield, Cpu, Activity, Mail } from "lucide-react";
 import { ChainproofFooter } from "./_shared/ChainproofLayout";
 
+const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='1'/></svg>")`;
+
+const GRID = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.5'/></svg>")`;
+
+const glassCard = {
+  background:
+    "linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.6)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.12) 100%) border-box",
+  border: "1px solid transparent",
+  backdropFilter: "blur(40px)",
+  WebkitBackdropFilter: "blur(40px)",
+} as const;
+
+const glassCardElevated = {
+  background:
+    "linear-gradient(rgba(12,12,12,0.65), rgba(12,12,12,0.65)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.16) 100%) border-box",
+  border: "1px solid transparent",
+  backdropFilter: "blur(40px)",
+  WebkitBackdropFilter: "blur(40px)",
+  boxShadow: "0 0 60px rgba(255,255,255,0.03), 0 0 120px rgba(99,130,255,0.04)",
+} as const;
+
 export function VariantC() {
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white/20">
@@ -11,10 +32,11 @@ export function VariantC() {
         <nav
           className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
           style={{
-            background: "rgba(10,10,10,0.55)",
+            background:
+              "linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.55)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.12) 100%) border-box",
+            border: "1px solid transparent",
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
-            border: "0.5px solid rgba(255,255,255,0.12)",
           }}
         >
           <div className="flex items-center gap-2 pl-2">
@@ -47,14 +69,41 @@ export function VariantC() {
         id="home"
         className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-48 pb-32 text-center overflow-hidden"
       >
-        {/* Static atmospheric glow blob — blur(120px), ~30% opacity */}
+        {/* SVG grid — illuminated by leaks below */}
         <div
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] pointer-events-none"
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{ backgroundImage: GRID, backgroundSize: "60px 60px" }}
+        />
+
+        {/* Light leak 1 — upper left, primary indigo */}
+        <div
+          className="absolute -top-40 -left-20 w-[900px] h-[700px] pointer-events-none z-[1]"
           style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(99,130,255,0.30) 0%, rgba(6,182,212,0.12) 50%, transparent 70%)",
+            background: "radial-gradient(ellipse at 30% 25%, rgba(99,130,255,0.2) 0%, transparent 60%)",
+            filter: "blur(80px)",
+          }}
+        />
+        {/* Light leak 2 — center right, cyan secondary */}
+        <div
+          className="absolute top-1/3 right-0 w-[500px] h-[500px] pointer-events-none z-[1]"
+          style={{
+            background: "radial-gradient(ellipse at 75% 45%, rgba(6,182,212,0.1) 0%, transparent 55%)",
+            filter: "blur(100px)",
+          }}
+        />
+        {/* Light leak 3 — bottom ambient fill */}
+        <div
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] pointer-events-none z-[1]"
+          style={{
+            background: "radial-gradient(ellipse at 50% 85%, rgba(99,130,255,0.08) 0%, transparent 55%)",
             filter: "blur(120px)",
           }}
+        />
+
+        {/* Grain overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none z-20"
+          style={{ backgroundImage: GRAIN, opacity: 0.045, mixBlendMode: "overlay" }}
         />
 
         <motion.div
@@ -65,13 +114,17 @@ export function VariantC() {
         >
           <h1
             className="text-6xl md:text-8xl lg:text-[100px] leading-[1.05] font-medium tracking-tight text-white mb-8"
-            style={{ fontFeatureSettings: "'kern' 1" }}
+            style={{
+              fontFeatureSettings: "'kern' 1",
+              textShadow:
+                "0 0 30px rgba(255,255,255,0.5), 0 0 70px rgba(99,130,255,0.38), 0 0 130px rgba(99,130,255,0.16)",
+            }}
           >
             Deposit insurance for the onchain economy.
           </h1>
           <p className="max-w-2xl mb-12 text-lg md:text-xl text-gray-400 leading-relaxed font-medium">
-            Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by
-            global reinsurers.
+            Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by global
+            reinsurers.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
@@ -79,10 +132,11 @@ export function VariantC() {
               Get covered <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.08]"
+              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.06]"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "0.5px solid rgba(255,255,255,0.12)",
+                background:
+                  "linear-gradient(rgba(10,10,10,0.4), rgba(10,10,10,0.4)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.12) 100%) border-box",
+                border: "1px solid transparent",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
               }}
@@ -95,8 +149,9 @@ export function VariantC() {
             <div
               className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/[0.08] transition-colors"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "0.5px solid rgba(255,255,255,0.12)",
+                background:
+                  "linear-gradient(rgba(10,10,10,0.4), rgba(10,10,10,0.4)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.1) 100%) border-box",
+                border: "1px solid transparent",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
               }}
@@ -134,21 +189,15 @@ export function VariantC() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Elevated Lead Product */}
             <div
-              className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors md:-mt-4 md:mb-4 z-10"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-                border: "0.5px solid rgba(255,255,255,0.2)",
-                boxShadow:
-                  "0 0 40px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.06)",
-              }}
+              className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors md:-mt-4 md:mb-4 z-10 hover:bg-white/[0.02]"
+              style={glassCardElevated}
             >
               <div
                 className="p-3 mb-6 rounded-xl"
                 style={{
-                  background: "rgba(255,255,255,0.1)",
-                  border: "0.5px solid rgba(255,255,255,0.15)",
+                  background:
+                    "linear-gradient(rgba(20,20,20,0.6), rgba(20,20,20,0.6)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.14) 100%) border-box",
+                  border: "1px solid transparent",
                 }}
               >
                 <Lock className="w-6 h-6 text-white" />
@@ -183,19 +232,15 @@ export function VariantC() {
             ].map(({ icon: Icon, title, body }, i) => (
               <div
                 key={i}
-                className="group p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.04]"
-                style={{
-                  background: "rgba(255,255,255,0.02)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  border: "0.5px solid rgba(255,255,255,0.08)",
-                }}
+                className="group p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.03]"
+                style={glassCard}
               >
                 <div
                   className="p-3 mb-6 rounded-xl"
                   style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "0.5px solid rgba(255,255,255,0.1)",
+                    background:
+                      "linear-gradient(rgba(15,15,15,0.5), rgba(15,15,15,0.5)) padding-box, linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.1) 100%) border-box",
+                    border: "1px solid transparent",
                   }}
                 >
                   <Icon className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors" />
@@ -236,12 +281,7 @@ export function VariantC() {
               <div key={i} className="flex flex-col items-start">
                 <div
                   className="mb-6 p-4 rounded-full"
-                  style={{
-                    border: "0.5px solid rgba(255,255,255,0.12)",
-                    backdropFilter: "blur(24px)",
-                    WebkitBackdropFilter: "blur(24px)",
-                    background: "rgba(255,255,255,0.03)",
-                  }}
+                  style={glassCard}
                 >
                   <Icon className="w-6 h-6 text-white" strokeWidth={1.5} />
                 </div>
@@ -289,12 +329,7 @@ export function VariantC() {
 
           <div
             className="flex items-center gap-3 p-4 rounded-xl w-fit"
-            style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "0.5px solid rgba(255,255,255,0.1)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
-            }}
+            style={glassCard}
           >
             <Mail className="w-4 h-4 text-gray-400" />
             <span className="text-sm text-gray-300">
