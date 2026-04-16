@@ -1,10 +1,10 @@
 import React from "react";
 import { ArrowRight, Activity, Shield, Lock, Fingerprint, ChevronRight, Mail } from "lucide-react";
 import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
+import heroBg from "@/assets/hero-bg.png";
+import dotsOverlay from "@/assets/dots-overlay.png";
 
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
-
-const GRID = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='0.5'/></svg>")`;
 
 const glassCardCyan = {
   background: "rgba(255,255,255,0.05)",
@@ -46,53 +46,33 @@ export function VariantB() {
       <main>
         {/* Hero Section */}
         <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden">
-          {/* SVG grid — 3% opacity, visible only where light leaks intersect */}
+
+          {/* Hero background image — fills the section */}
           <div
             className="absolute inset-0 pointer-events-none z-0"
-            style={{ backgroundImage: GRID, backgroundSize: "60px 60px" }}
-          />
-
-          {/* Light leak 1 — #0052FF deep blue, upper-left, directional */}
-          <div
-            className="absolute pointer-events-none z-[1]"
             style={{
-              top: "-180px",
-              left: "-80px",
-              width: "900px",
-              height: "700px",
-              background: "radial-gradient(ellipse at 20% 15%, rgba(0,82,255,0.38) 0%, rgba(0,82,255,0.12) 35%, transparent 65%)",
-              filter: "blur(60px)",
-            }}
-          />
-          {/* Light leak 2 — #4DDAFF bright cyan, crossing from upper-right */}
-          <div
-            className="absolute pointer-events-none z-[1]"
-            style={{
-              top: "-100px",
-              right: "-60px",
-              width: "700px",
-              height: "550px",
-              background: "radial-gradient(ellipse at 80% 10%, rgba(77,218,255,0.26) 0%, rgba(77,218,255,0.07) 40%, transparent 65%)",
-              filter: "blur(80px)",
-            }}
-          />
-          {/* Light leak 3 — blue ambient wash, lower center */}
-          <div
-            className="absolute pointer-events-none z-[1]"
-            style={{
-              bottom: "0px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "800px",
-              height: "300px",
-              background: "radial-gradient(ellipse at 50% 100%, rgba(0,82,255,0.1) 0%, transparent 60%)",
-              filter: "blur(100px)",
+              backgroundImage: `url(${heroBg})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
             }}
           />
 
-          {/* Film-stock grain — low-frequency, coarse */}
+          {/* Dots overlay — mix-blend-mode screen makes black transparent, white dots show */}
           <div
-            className="absolute inset-0 pointer-events-none z-20"
+            className="absolute inset-0 pointer-events-none z-[2]"
+            style={{
+              backgroundImage: `url(${dotsOverlay})`,
+              backgroundSize: "auto",
+              backgroundRepeat: "repeat",
+              opacity: 0.18,
+              mixBlendMode: "screen",
+            }}
+          />
+
+          {/* Film-stock grain on top */}
+          <div
+            className="absolute inset-0 pointer-events-none z-[3]"
             style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
           />
 
