@@ -66,11 +66,11 @@ export function VariantB() {
             }}
           />
 
-          {/* Scrim — semi-transparent dark layer for text legibility */}
+          {/* Scrim — light veil so gradient colours stay vivid, text still readable */}
           <div
             className="absolute inset-0 pointer-events-none z-[2]"
             style={{
-              background: "linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.48) 55%, rgba(0,0,0,0.2) 100%)",
+              background: "linear-gradient(to right, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.04) 100%)",
             }}
           />
 
@@ -99,16 +99,16 @@ export function VariantB() {
             </div>
 
             <h1
-              className="text-5xl md:text-7xl font-bold text-slate-50 tracking-tighter leading-tight mb-6 max-w-4xl"
+              className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-tight mb-6 max-w-4xl"
               style={{
                 fontFeatureSettings: "'kern' 1",
-                textShadow: "0 0 20px rgba(77,218,255,0.3)",
+                textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
               }}
             >
               Institutional-grade crypto insurance.
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl leading-relaxed">
+            <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
               Deposit insurance and institutional-grade coverage for DeFi protocols and exchanges — from a regulated
               insurer purpose-built for digital assets.
             </p>
