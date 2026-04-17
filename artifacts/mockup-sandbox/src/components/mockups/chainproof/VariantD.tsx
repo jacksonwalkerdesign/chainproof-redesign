@@ -84,10 +84,6 @@ export function VariantD() {
           </h1>
         </div>
 
-        <div
-          className="w-full h-px mb-12 relative z-10"
-          style={{ background: "rgba(255,255,255,0.07)" }}
-        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 relative z-10">
           {/* Left Column */}
@@ -154,8 +150,8 @@ export function VariantD() {
 
       {/* Protocols Grid */}
       <section
-        className="px-6 md:px-10 py-24 border-y"
-        style={{ background: "#050505", borderColor: "rgba(255,255,255,0.06)" }}
+        className="px-6 md:px-10 py-24"
+        style={{ background: "#050505" }}
       >
         <div className="max-w-[1600px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
@@ -284,8 +280,8 @@ export function VariantD() {
 
       {/* Pillars */}
       <section
-        className="px-6 md:px-10 py-32 border-y"
-        style={{ background: "#050505", borderColor: "rgba(255,255,255,0.06)" }}
+        className="px-6 md:px-10 py-32"
+        style={{ background: "#050505" }}
       >
         <div className="max-w-[1600px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24">
