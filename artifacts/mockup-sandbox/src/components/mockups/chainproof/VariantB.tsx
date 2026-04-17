@@ -120,7 +120,7 @@ export function VariantB() {
             </motion.div>
 
             <motion.h1
-              className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-tight mb-6 max-w-4xl"
+              className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[1.05] mb-6 max-w-4xl"
               style={{
                 fontFeatureSettings: "'kern' 1",
                 textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
