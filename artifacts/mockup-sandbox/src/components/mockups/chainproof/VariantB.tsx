@@ -92,7 +92,7 @@ export function VariantB() {
             style={{
               backgroundImage: `url(${dotsOverlay})`,
               backgroundRepeat: "repeat",
-              backgroundSize: "auto",
+              backgroundSize: "320px",
               opacity: 0.45,
               mixBlendMode: "screen",
             }}
