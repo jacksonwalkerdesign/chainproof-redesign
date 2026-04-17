@@ -1,6 +1,6 @@
 import React from "react";
-import { ShieldCheck, ArrowRight, Activity, Shield, FileText, Menu, MapPin, Briefcase } from "lucide-react";
-import { ChainproofFooter } from "./_shared/ChainproofLayout";
+import { ShieldCheck, ArrowRight, Activity, Shield, FileText, MapPin, Briefcase } from "lucide-react";
+import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 import heroBg from "@/assets/hero-bg.png";
 import dotsOverlay from "@/assets/dots-overlay.png";
 
@@ -21,13 +21,6 @@ const glassCardBlue = {
   WebkitBackdropFilter: "blur(50px)",
 } as const;
 
-const glassNav = {
-  background: "rgba(0,0,0,0.55)",
-  borderBottom: "0.5px solid rgba(255,255,255,0.07)",
-  backdropFilter: "blur(24px)",
-  WebkitBackdropFilter: "blur(24px)",
-} as const;
-
 const glassButton = {
   background: "rgba(255,255,255,0.05)",
   boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 0.5px rgba(255,255,255,0.1)",
@@ -38,38 +31,10 @@ const glassButton = {
 export function VariantD() {
   return (
     <div className="min-h-screen bg-[#000000] text-white selection:bg-cyan-500/30 font-sans">
-      {/* Navigation */}
-      <nav
-        className="sticky top-0 z-50 w-full px-6 py-5 md:px-10 flex items-center justify-between"
-        style={glassNav}
-      >
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-6 h-6 text-[#4DDAFF]" strokeWidth={2} />
-          <span className="text-xl font-bold tracking-tight text-white uppercase">Chainproof</span>
-        </div>
-
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
-          <a href="#home" className="hover:text-white transition-colors">Home</a>
-          <a href="#lines" className="hover:text-white transition-colors">Lines of Business</a>
-          <a href="#careers" className="hover:text-white transition-colors">Careers</a>
-        </div>
-
-        <div className="hidden md:flex">
-          <button
-            className="px-5 py-2.5 rounded-full text-sm font-medium uppercase tracking-wide text-zinc-300 hover:text-white transition-colors"
-            style={glassButton}
-          >
-            Get in touch
-          </button>
-        </div>
-
-        <button className="md:hidden text-zinc-400">
-          <Menu className="w-6 h-6" />
-        </button>
-      </nav>
+      <ChainproofNav logoAccentClass="text-[#4DDAFF]" />
 
       {/* Hero Section */}
-      <main className="px-6 md:px-10 pt-10 pb-24 max-w-[1600px] mx-auto relative overflow-hidden">
+      <main className="px-6 md:px-10 pt-28 pb-24 max-w-[1600px] mx-auto relative overflow-hidden">
         {/* Hero background image */}
         <img
           src={heroBg}
