@@ -80,7 +80,7 @@ export function VariantD() {
               textShadow: "0 2px 28px rgba(0,0,0,0.65), 0 0 20px rgba(77,218,255,0.3)",
             }}
           >
-            Insurance built for the onchain economy.
+            Insurance built for the onchain economy
           </h1>
         </div>
 

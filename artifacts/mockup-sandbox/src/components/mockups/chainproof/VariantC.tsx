@@ -115,7 +115,7 @@ export function VariantC() {
               textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
             }}
           >
-            Deposit insurance for the onchain economy.
+            Deposit insurance for the onchain economy
           </h1>
           <p className="max-w-2xl mb-12 text-lg md:text-xl text-white/80 leading-relaxed font-medium" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
             Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by global

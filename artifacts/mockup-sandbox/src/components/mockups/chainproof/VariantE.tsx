@@ -35,7 +35,7 @@ export function VariantE() {
               transition={{ duration: 1.2, ease: "easeOut" }}
               className="text-6xl md:text-8xl lg:text-[120px] leading-[0.9] font-black tracking-tight mb-12"
             >
-              Deposit insurance<br />for digital assets.
+              Deposit insurance<br />for digital assets
             </motion.h1>
             
             <div className="flex flex-col sm:flex-row sm:items-center gap-8 md:gap-16">

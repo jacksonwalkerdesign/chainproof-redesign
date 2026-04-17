@@ -98,7 +98,7 @@ export function VariantB() {
                 textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
               }}
             >
-              Institutional-grade crypto insurance.
+              Institutional-grade crypto insurance
             </h1>
 
             <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
