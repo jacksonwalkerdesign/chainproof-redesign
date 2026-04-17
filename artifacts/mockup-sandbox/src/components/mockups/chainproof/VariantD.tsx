@@ -35,7 +35,7 @@ export function VariantD() {
       <ChainproofNav logoAccentClass="text-[#4DDAFF]" />
 
       {/* Hero Section */}
-      <main className="px-6 md:px-10 pt-28 pb-24 max-w-[1600px] mx-auto relative overflow-hidden min-h-[130vh]">
+      <main className="px-6 md:px-10 pt-40 pb-24 max-w-[1600px] mx-auto relative overflow-hidden min-h-[130vh]">
         {/* Hero background image */}
         <motion.img
           src={heroBg}
