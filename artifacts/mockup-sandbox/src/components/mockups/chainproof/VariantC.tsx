@@ -172,7 +172,7 @@ export function VariantC() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Elevated Lead Product */}
             <div
-              className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors md:-mt-4 md:mb-4 z-10 hover:bg-white/[0.02]"
+              className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors z-10 hover:bg-white/[0.02]"
               style={glassCardElevated}
             >
               <div
