@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, Activity, Shield, FileText, MapPin, Briefcase } from "lucide-react";
 import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 import heroBg from "@/assets/hero-bg.png";
-import dotsOverlay from "@/assets/dots_1776449895128.png";
+import dotsOverlay from "@/assets/dots_1x.png";
 
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
@@ -81,7 +81,7 @@ export function VariantD() {
           style={{
             backgroundImage: `url(${dotsOverlay})`,
             backgroundRepeat: "repeat",
-            backgroundSize: "320px",
+            backgroundSize: "auto",
             opacity: 0.45,
             mixBlendMode: "screen",
           }}
