@@ -7,22 +7,22 @@ import dotsOverlay from "@/assets/dots-overlay.png";
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
 const glassCardCyan = {
-  background: "rgba(255,255,255,0.05)",
-  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.28), 0 0 0 0.5px rgba(77,218,255,0.12)",
+  background: "rgba(255,255,255,0.025)",
+  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.14), 0 0 0 0.5px rgba(77,218,255,0.07)",
   backdropFilter: "blur(50px)",
   WebkitBackdropFilter: "blur(50px)",
 } as const;
 
 const glassCard = {
-  background: "rgba(255,255,255,0.05)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 0.5px rgba(255,255,255,0.08)",
+  background: "rgba(255,255,255,0.025)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.09), 0 0 0 0.5px rgba(255,255,255,0.05)",
   backdropFilter: "blur(50px)",
   WebkitBackdropFilter: "blur(50px)",
 } as const;
 
 const glassButton = {
-  background: "rgba(255,255,255,0.05)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 0.5px rgba(255,255,255,0.1)",
+  background: "rgba(255,255,255,0.03)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 0.5px rgba(255,255,255,0.07)",
   backdropFilter: "blur(50px)",
   WebkitBackdropFilter: "blur(50px)",
 } as const;
