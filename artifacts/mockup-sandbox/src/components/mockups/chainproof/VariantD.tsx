@@ -160,7 +160,7 @@ export function VariantD() {
                 >
                   $50M+
                 </div>
-                <div className="text-zinc-400 text-lg">Coverage per protocol</div>
+                <div className="text-zinc-200 text-lg">Coverage per protocol</div>
               </div>
             </div>
             <div className="grid grid-rows-2 gap-4">
