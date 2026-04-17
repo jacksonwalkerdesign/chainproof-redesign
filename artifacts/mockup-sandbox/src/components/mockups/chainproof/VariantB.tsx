@@ -39,7 +39,7 @@ export function VariantB() {
 
       <main>
         {/* Hero Section */}
-        <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden min-h-[130vh]">
+        <section id="home" className="pt-44 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden min-h-[130vh]">
 
           {/* Hero background image — slow drift animation */}
           <motion.div
