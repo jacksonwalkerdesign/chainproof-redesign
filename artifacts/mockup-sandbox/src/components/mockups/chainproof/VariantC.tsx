@@ -64,7 +64,7 @@ export function VariantC() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative flex flex-col items-center justify-center min-h-[130vh] px-4 pt-48 pb-48 text-center overflow-hidden"
+        className="relative flex flex-col items-center justify-start min-h-[130vh] px-4 pt-[22vh] pb-48 text-center overflow-hidden"
       >
         {/* Hero background image */}
         <motion.img
