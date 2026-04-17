@@ -31,16 +31,9 @@ export function VariantB() {
   return (
     <div className="min-h-screen bg-[#000000] text-slate-300 font-sans selection:bg-cyan-900 selection:text-cyan-50">
       <ChainproofNav
-        bgClass="bg-black/40"
-        borderClass=""
-        linkClass="text-slate-400 hover:text-[#4DDAFF] text-sm font-medium transition-colors"
-        ctaClass="bg-[#4DDAFF] hover:bg-white text-black font-semibold rounded border-0 text-sm px-5 py-2"
+        linkClass="text-white/70 hover:text-[#4DDAFF] text-sm font-medium uppercase tracking-widest transition-colors"
+        ctaClass="bg-[#4DDAFF] hover:bg-white text-black font-semibold rounded-sm border-0 text-xs uppercase tracking-widest px-5 py-2 transition-colors"
         logoAccentClass="text-[#4DDAFF]"
-        navStyle={{
-          backdropFilter: "blur(24px)",
-          WebkitBackdropFilter: "blur(24px)",
-          borderBottom: "0.5px solid rgba(255,255,255,0.06)",
-        }}
       />
 
       <main>
