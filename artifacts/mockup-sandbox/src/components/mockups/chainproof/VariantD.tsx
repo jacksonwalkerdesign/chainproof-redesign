@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, Activity, Shield, FileText, MapPin, Briefcase } from "lucide-react";
 import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 import heroBg from "@/assets/hero-bg.png";
@@ -36,11 +37,14 @@ export function VariantD() {
       {/* Hero Section */}
       <main className="px-6 md:px-10 pt-28 pb-24 max-w-[1600px] mx-auto relative overflow-hidden">
         {/* Hero background image */}
-        <img
+        <motion.img
           src={heroBg}
           alt=""
           className="absolute inset-0 w-full h-full pointer-events-none z-0"
           style={{ objectFit: "cover", objectPosition: "left center", filter: "hue-rotate(-30deg) saturate(0.85)" }}
+          initial={{ scale: 1.04 }}
+          animate={{ scale: 1.04, x: [0, 8, 2, -6, 0], y: [0, -3, 5, 2, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.55, 0.8, 1] }}
         />
 
         {/* Color-replace overlay — imposes deep navy hue across entire image */}
@@ -49,10 +53,12 @@ export function VariantD() {
           style={{ background: "rgba(12, 48, 180, 0.88)", mixBlendMode: "color" }}
         />
 
-        {/* Electric blue glow — screens in bright blue over lighter image areas */}
-        <div
+        {/* Electric blue glow — breathing animation */}
+        <motion.div
           className="absolute inset-0 pointer-events-none z-[1]"
           style={{ background: "rgba(40, 100, 255, 0.22)", mixBlendMode: "screen" }}
+          animate={{ opacity: [1, 0.42, 1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
 
         {/* Bottom fade — image bleeds into page black */}
@@ -84,7 +90,12 @@ export function VariantD() {
         />
 
         {/* Headline */}
-        <div className="mb-12 relative z-10">
+        <motion.div
+          className="mb-12 relative z-10"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.05, ease: "easeOut" }}
+        >
           <h1
             className="text-[50px] md:text-[80px] lg:text-[100px] leading-[0.9] font-bold tracking-tighter text-[#7DD3FC] max-w-[1400px]"
             style={{
@@ -94,17 +105,29 @@ export function VariantD() {
           >
             Institutional-grade<br />crypto insurance
           </h1>
-        </div>
+        </motion.div>
 
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 relative z-10">
           {/* Left Column */}
-          <div className="lg:col-span-5 flex flex-col justify-start">
-            <p className="text-xl md:text-2xl text-white/75 mb-8 leading-relaxed max-w-xl font-light" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
+          <motion.div
+            className="lg:col-span-5 flex flex-col justify-start"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.18, delayChildren: 0.28 } } }}
+          >
+            <motion.p
+              className="text-xl md:text-2xl text-white/75 mb-8 leading-relaxed max-w-xl font-light"
+              style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
+              variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }}
+            >
               Regulated crypto insurance for DeFi protocols, exchanges, and digital asset custodians. Backed by
               institutional capital and governed by the Bermuda Monetary Authority.
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
+            </motion.p>
+            <motion.div
+              className="flex flex-wrap items-center gap-4"
+              variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+            >
               <button className="px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors flex items-center gap-2">
                 Explore Coverage <ArrowRight className="w-4 h-4" />
               </button>
@@ -114,8 +137,8 @@ export function VariantD() {
               >
                 Read the Docs
               </button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right Column Stats — high-refraction glass cards */}
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">

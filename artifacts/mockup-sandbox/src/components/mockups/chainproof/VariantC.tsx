@@ -67,11 +67,14 @@ export function VariantC() {
         className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-48 pb-32 text-center overflow-hidden"
       >
         {/* Hero background image */}
-        <img
+        <motion.img
           src={heroBg}
           alt=""
           className="absolute inset-0 w-full h-full pointer-events-none z-0"
           style={{ objectFit: "cover", objectPosition: "center center", filter: "hue-rotate(-30deg) saturate(0.85)" }}
+          initial={{ scale: 1.04 }}
+          animate={{ scale: 1.04, x: [0, 8, 2, -6, 0], y: [0, -3, 5, 2, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.55, 0.8, 1] }}
         />
 
         {/* Color-replace overlay — imposes deep navy hue across entire image */}
@@ -80,10 +83,12 @@ export function VariantC() {
           style={{ background: "rgba(12, 48, 180, 0.88)", mixBlendMode: "color" }}
         />
 
-        {/* Electric blue glow — screens in bright blue over lighter image areas */}
-        <div
+        {/* Electric blue glow — breathing animation */}
+        <motion.div
           className="absolute inset-0 pointer-events-none z-[1]"
           style={{ background: "rgba(40, 100, 255, 0.22)", mixBlendMode: "screen" }}
+          animate={{ opacity: [1, 0.42, 1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
 
         {/* Bottom fade — image bleeds into page black */}
@@ -115,26 +120,34 @@ export function VariantC() {
         />
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
           className="flex flex-col items-center max-w-5xl mx-auto z-10"
+          initial="hidden"
+          animate="visible"
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.16, delayChildren: 0.05 } } }}
         >
-          <h1
+          <motion.h1
             className="text-6xl md:text-8xl lg:text-[100px] leading-[1.05] font-medium tracking-tight text-white mb-8"
             style={{
               fontFeatureSettings: "'kern' 1",
               textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
             }}
+            variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: "easeOut" } } }}
           >
             Institutional-grade<br />crypto insurance
-          </h1>
-          <p className="max-w-2xl mb-12 text-lg md:text-xl text-white/80 leading-relaxed font-medium" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
+          </motion.h1>
+          <motion.p
+            className="max-w-2xl mb-12 text-lg md:text-xl text-white/80 leading-relaxed font-medium"
+            style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
+            variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }}
+          >
             Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by global
             reinsurers.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <motion.div
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+            variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+          >
             <button className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors">
               Get covered <ArrowRight className="w-4 h-4" />
             </button>
@@ -144,9 +157,12 @@ export function VariantC() {
             >
               Read the documentation
             </button>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col items-center gap-6">
+          <motion.div
+            className="flex flex-col items-center gap-6"
+            variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+          >
             <div
               className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/[0.08] transition-colors"
               style={glassCard}
@@ -164,7 +180,7 @@ export function VariantC() {
             <p className="font-mono text-[10px] md:text-xs text-gray-400 tracking-wider">
               REGULATED BY THE BERMUDA MONETARY AUTHORITY &nbsp;·&nbsp; BERMUDA &nbsp;·&nbsp; EST. 2022
             </p>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
 

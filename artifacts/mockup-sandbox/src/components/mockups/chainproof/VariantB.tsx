@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, Activity, Shield, Lock, Fingerprint, Mail } from "lucide-react";
 import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 import heroBg from "@/assets/hero-bg.png";
@@ -40,8 +41,8 @@ export function VariantB() {
         {/* Hero Section */}
         <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden">
 
-          {/* Hero background image — covers full section */}
-          <div
+          {/* Hero background image — slow drift animation */}
+          <motion.div
             className="absolute inset-0 pointer-events-none z-0"
             style={{
               backgroundImage: `url(${heroBg})`,
@@ -50,6 +51,9 @@ export function VariantB() {
               backgroundRepeat: "no-repeat",
               filter: "hue-rotate(-30deg) saturate(0.85)",
             }}
+            initial={{ scale: 1.04 }}
+            animate={{ scale: 1.04, x: [0, 8, 2, -6, 0], y: [0, -3, 5, 2, 0] }}
+            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.55, 0.8, 1] }}
           />
 
           {/* Color-replace overlay — imposes deep navy hue across entire image */}
@@ -58,10 +62,12 @@ export function VariantB() {
             style={{ background: "rgba(12, 48, 180, 0.88)", mixBlendMode: "color" }}
           />
 
-          {/* Electric blue glow — screens in bright blue over lighter image areas */}
-          <div
+          {/* Electric blue glow — breathing animation */}
+          <motion.div
             className="absolute inset-0 pointer-events-none z-[1]"
             style={{ background: "rgba(40, 100, 255, 0.22)", mixBlendMode: "screen" }}
+            animate={{ opacity: [1, 0.42, 1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           />
 
           {/* Bottom fade — blends image edge into page background */}
@@ -98,28 +104,45 @@ export function VariantB() {
             style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
           />
 
-          <div className="max-w-6xl mx-auto relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4DDAFF]/30 bg-[#4DDAFF]/10 text-[#4DDAFF] text-xs font-semibold tracking-widest mb-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4DDAFF]" />
-              REGULATED · INSTITUTIONAL · WEB3
-            </div>
+          <motion.div
+            className="max-w-6xl mx-auto relative z-10"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15, delayChildren: 0.08 } } }}
+          >
+            <motion.div
+              variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#4DDAFF]/30 bg-[#4DDAFF]/10 text-[#4DDAFF] text-xs font-semibold tracking-widest mb-6">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4DDAFF]" />
+                REGULATED · INSTITUTIONAL · WEB3
+              </div>
+            </motion.div>
 
-            <h1
+            <motion.h1
               className="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-tight mb-6 max-w-4xl"
               style={{
                 fontFeatureSettings: "'kern' 1",
                 textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
               }}
+              variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: "easeOut" } } }}
             >
               Institutional-grade<br />crypto insurance
-            </h1>
+            </motion.h1>
 
-            <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed" style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}>
+            <motion.p
+              className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed"
+              style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
+              variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }}
+            >
               Deposit insurance and institutional-grade coverage for DeFi protocols and exchanges — from a regulated
               insurer purpose-built for digital assets.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap items-center gap-4 mb-16">
+            <motion.div
+              className="flex flex-wrap items-center gap-4 mb-16"
+              variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+            >
               <button className="bg-[#4DDAFF] hover:bg-white text-black px-6 py-3 rounded font-semibold transition-colors">
                 Explore Coverage
               </button>
@@ -129,10 +152,13 @@ export function VariantB() {
               >
                 View Underwriting Metrics
               </button>
-            </div>
+            </motion.div>
 
             {/* Metrics Row — high-refraction glass cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <motion.div
+              className="grid grid-cols-2 md:grid-cols-4 gap-3"
+              variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+            >
               {[
                 { label: "Insurance Products", value: "4", icon: Activity },
                 { label: "Status", value: "Regulated Insurer", icon: Shield },
@@ -145,8 +171,8 @@ export function VariantB() {
                   <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">{stat.label}</span>
                 </div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
         {/* Lines of Business Section */}
