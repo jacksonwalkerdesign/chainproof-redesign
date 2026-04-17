@@ -119,26 +119,25 @@ export function VariantC() {
           style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
         />
 
-        <motion.div
-          className="flex flex-col items-center max-w-5xl mx-auto z-10"
-          initial="hidden"
-          animate="visible"
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.16, delayChildren: 0.05 } } }}
-        >
+        <div className="flex flex-col items-center max-w-5xl mx-auto z-10">
           <motion.h1
             className="text-6xl md:text-8xl lg:text-[100px] leading-[1.05] font-medium tracking-tight text-white mb-8"
             style={{
               fontFeatureSettings: "'kern' 1",
               textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
             }}
-            variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: "easeOut" } } }}
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.05, ease: "easeOut" }}
           >
             Institutional-grade<br />crypto insurance
           </motion.h1>
           <motion.p
             className="max-w-2xl mb-12 text-lg md:text-xl text-white/80 leading-relaxed font-medium"
             style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
-            variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.22, ease: "easeOut" }}
           >
             Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by global
             reinsurers.
@@ -146,7 +145,9 @@ export function VariantC() {
 
           <motion.div
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-            variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.38, ease: "easeOut" }}
           >
             <button className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors">
               Get covered <ArrowRight className="w-4 h-4" />
@@ -161,7 +162,9 @@ export function VariantC() {
 
           <motion.div
             className="flex flex-col items-center gap-6"
-            variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.52, ease: "easeOut" }}
           >
             <div
               className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/[0.08] transition-colors"
@@ -181,7 +184,7 @@ export function VariantC() {
               REGULATED BY THE BERMUDA MONETARY AUTHORITY &nbsp;·&nbsp; BERMUDA &nbsp;·&nbsp; EST. 2022
             </p>
           </motion.div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Lines of Business Section */}
