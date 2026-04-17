@@ -74,10 +74,16 @@ export function VariantC() {
           style={{ objectFit: "cover", objectPosition: "center center", filter: "hue-rotate(-30deg) saturate(0.85)" }}
         />
 
-        {/* Blue tint overlay — screens in blue to counter green/pink cast */}
+        {/* Color-replace overlay — imposes deep navy hue across entire image */}
         <div
           className="absolute inset-0 pointer-events-none z-[1]"
-          style={{ background: "rgba(20, 60, 200, 0.28)", mixBlendMode: "screen" }}
+          style={{ background: "rgba(12, 48, 180, 0.88)", mixBlendMode: "color" }}
+        />
+
+        {/* Electric blue glow — screens in bright blue over lighter image areas */}
+        <div
+          className="absolute inset-0 pointer-events-none z-[1]"
+          style={{ background: "rgba(40, 100, 255, 0.22)", mixBlendMode: "screen" }}
         />
 
         {/* Bottom fade — image bleeds into page black */}
