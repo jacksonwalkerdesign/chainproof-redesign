@@ -110,8 +110,8 @@ export function VariantC() {
           className="absolute inset-0 w-full h-full pointer-events-none z-[3]"
           style={{
             backgroundImage: `url(${dotsOverlay})`,
-            backgroundRepeat: "repeat",
-            backgroundSize: "auto",
+            backgroundRepeat: "repeat-y",
+            backgroundSize: "100%",
             opacity: 0.45,
             mixBlendMode: "screen",
           }}
