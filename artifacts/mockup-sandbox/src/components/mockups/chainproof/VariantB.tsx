@@ -39,7 +39,7 @@ export function VariantB() {
 
       <main>
         {/* Hero Section */}
-        <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden">
+        <section id="home" className="pt-24 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden min-h-[130vh]">
 
           {/* Hero background image — slow drift animation */}
           <motion.div
@@ -72,7 +72,7 @@ export function VariantB() {
 
           {/* Bottom fade — blends image edge into page background */}
           <div
-            className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-[1]"
+            className="absolute bottom-0 left-0 right-0 h-[40vh] pointer-events-none z-[1]"
             style={{
               background: "linear-gradient(to bottom, transparent 0%, #000000 100%)",
             }}

@@ -64,7 +64,7 @@ export function VariantC() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-48 pb-32 text-center overflow-hidden"
+        className="relative flex flex-col items-center justify-center min-h-[130vh] px-4 pt-48 pb-48 text-center overflow-hidden"
       >
         {/* Hero background image */}
         <motion.img
@@ -93,7 +93,7 @@ export function VariantC() {
 
         {/* Bottom fade — image bleeds into page black */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-56 pointer-events-none z-[1]"
+          className="absolute bottom-0 left-0 right-0 h-[40vh] pointer-events-none z-[1]"
           style={{ background: "linear-gradient(to bottom, transparent 0%, #000000 100%)" }}
         />
 

@@ -35,7 +35,7 @@ export function VariantD() {
       <ChainproofNav logoAccentClass="text-[#4DDAFF]" />
 
       {/* Hero Section */}
-      <main className="px-6 md:px-10 pt-28 pb-24 max-w-[1600px] mx-auto relative overflow-hidden">
+      <main className="px-6 md:px-10 pt-28 pb-24 max-w-[1600px] mx-auto relative overflow-hidden min-h-[130vh]">
         {/* Hero background image */}
         <motion.img
           src={heroBg}
@@ -63,7 +63,7 @@ export function VariantD() {
 
         {/* Bottom fade — image bleeds into page black */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-56 pointer-events-none z-[1]"
+          className="absolute bottom-0 left-0 right-0 h-[40vh] pointer-events-none z-[1]"
           style={{ background: "linear-gradient(to bottom, transparent 0%, #000000 100%)" }}
         />
 
