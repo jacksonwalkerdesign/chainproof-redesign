@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Activity, Shield, Lock, Fingerprint, ChevronRight, Mail } from "lucide-react";
+import { ArrowRight, Activity, Shield, Lock, Fingerprint, Mail } from "lucide-react";
 import { ChainproofNav, ChainproofFooter } from "./_shared/ChainproofLayout";
 import heroBg from "@/assets/hero-bg.png";
 import dotsOverlay from "@/assets/dots-overlay.png";
@@ -139,89 +139,81 @@ export function VariantB() {
         {/* Lines of Business Section */}
         <section id="lines-of-business" className="py-20 px-6 border-b border-white/[0.06]">
           <div className="max-w-6xl mx-auto">
-            <div className="flex items-end justify-between mb-12">
-              <div>
-                <h2
-                  className="text-3xl font-bold text-slate-50 mb-2 tracking-tight"
-                  style={{ fontFeatureSettings: "'kern' 1" }}
-                >
-                  Lines of Business
-                </h2>
-                <p className="text-slate-400">Comprehensive coverage parameters for institutional risk.</p>
-              </div>
-              <button className="hidden md:flex items-center gap-2 text-[#4DDAFF] hover:text-white text-sm font-semibold transition-colors">
-                View Full Policy Specs <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+            <h2
+              className="text-xl font-semibold text-slate-50 mb-12 flex items-center gap-4 tracking-widest uppercase text-sm"
+            >
+              <span className="w-12 h-px bg-slate-700" />
+              Lines of Business
+            </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[
-                {
-                  title: "Deposit Insurance",
-                  description:
-                    "Protection against loss of assets held in custodial wallets, exchanges, and lending platforms due to unauthorized access or internal fraud.",
-                  id: "DEP-01",
-                  featured: true,
-                },
-                {
-                  title: "D&O Insurance",
-                  description:
-                    "Directors and Officers liability coverage specifically engineered for the unique regulatory and operational risks of Web3 governance bodies.",
-                  id: "DNO-02",
-                  featured: false,
-                },
-                {
-                  title: "Slashing Insurance",
-                  description:
-                    "Coverage for institutional node operators against financial penalties incurred from protocol-level slashing events during validation.",
-                  id: "SLS-03",
-                  featured: false,
-                },
-                {
-                  title: "Crime Insurance",
-                  description:
-                    "First-party coverage protecting digital assets against theft, hacks, and unauthorized transfers from cold and hot storage environments.",
-                  id: "CRM-04",
-                  featured: false,
-                },
-              ].map((product, i) => (
-                <div
-                  key={i}
-                  className="p-8 rounded group transition-colors hover:bg-white/[0.02]"
-                  style={
-                    product.featured
-                      ? {
-                          background: "rgba(255,255,255,0.05)",
-                          boxShadow: "inset 0 1px 0 rgba(77,218,255,0.35), 0 0 0 0.5px rgba(77,218,255,0.14)",
-                          backdropFilter: "blur(50px)",
-                          WebkitBackdropFilter: "blur(50px)",
-                        }
-                      : glassCard
-                  }
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl font-bold text-[#4DDAFF] group-hover:text-white transition-colors tracking-tight">
-                      {product.title}
-                    </h3>
-                    <span
-                      className="text-xs font-mono text-slate-400 px-2 py-1 rounded"
-                      style={{
-                        background: "rgba(255,255,255,0.04)",
-                        border: "0.5px solid rgba(255,255,255,0.1)",
-                      }}
-                    >
-                      {product.id}
-                    </span>
-                  </div>
-                  <p className="text-sm text-slate-400 leading-relaxed max-w-sm mb-6">{product.description}</p>
-                  <a
-                    href="#"
-                    className="inline-flex items-center text-sm font-semibold text-slate-50 hover:text-[#4DDAFF] transition-colors"
-                  >
-                    Request Spec <ChevronRight className="h-4 w-4 ml-1" />
-                  </a>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* Featured — Deposit Insurance */}
+              <div
+                className="md:col-span-2 p-10 md:p-14 relative overflow-hidden group rounded-sm"
+                style={{
+                  background: "rgba(255,255,255,0.025)",
+                  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.22), 0 0 0 0.5px rgba(77,218,255,0.1)",
+                  backdropFilter: "blur(50px)",
+                  WebkitBackdropFilter: "blur(50px)",
+                }}
+              >
+                <div className="absolute top-0 right-0 p-8 opacity-[0.07]">
+                  <Shield className="w-64 h-64 text-[#4DDAFF]" />
                 </div>
-              ))}
+                <div className="relative z-10 flex flex-col justify-between min-h-[280px]">
+                  <div
+                    className="inline-block px-3 py-1 text-[#4DDAFF] text-xs font-bold uppercase tracking-widest mb-8 w-fit rounded-sm"
+                    style={glassCardCyan}
+                  >
+                    Flagship Product
+                  </div>
+                  <div>
+                    <h3
+                      className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-5"
+                      style={{ fontFeatureSettings: "'kern' 1" }}
+                    >
+                      Deposit Insurance
+                    </h3>
+                    <p className="text-slate-400 max-w-lg mb-8 leading-relaxed">
+                      Protecting institutional deposits in smart contracts, exchanges, and custodians against hacks,
+                      exploits, and technical failures.
+                    </p>
+                    <a href="#" className="inline-flex items-center gap-2 text-[#4DDAFF] font-semibold hover:text-white transition-colors text-sm">
+                      View coverage details <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Secondary cards */}
+              <div className="flex flex-col gap-4">
+                {[
+                  {
+                    title: "D&O Insurance",
+                    desc: "Directors and Officers liability for DAO contributors and web3 founders.",
+                  },
+                  {
+                    title: "Slashing Insurance",
+                    desc: "Protection for validators against unintended slashing penalties.",
+                  },
+                  {
+                    title: "Crime Insurance",
+                    desc: "First-party coverage against theft, hacks, and unauthorized transfers.",
+                  },
+                ].map(({ title, desc }) => (
+                  <div
+                    key={title}
+                    className="p-6 flex-1 flex flex-col justify-between group transition-colors hover:bg-white/[0.02] rounded-sm"
+                    style={glassCard}
+                  >
+                    <h3 className="text-lg font-bold text-slate-50 tracking-tight mb-3">{title}</h3>
+                    <p className="text-slate-400 text-sm leading-relaxed mb-5">{desc}</p>
+                    <a href="#" className="inline-flex items-center gap-1.5 text-slate-400 group-hover:text-[#4DDAFF] transition-colors text-xs font-semibold uppercase tracking-widest">
+                      Learn more <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
