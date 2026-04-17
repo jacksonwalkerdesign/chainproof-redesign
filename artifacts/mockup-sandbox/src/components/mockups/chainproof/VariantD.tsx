@@ -74,13 +74,13 @@ export function VariantD() {
         {/* Headline */}
         <div className="mb-12 relative z-10">
           <h1
-            className="text-[60px] md:text-[100px] lg:text-[120px] leading-[0.9] font-bold tracking-tighter text-[#7DD3FC] max-w-[1400px]"
+            className="text-[50px] md:text-[80px] lg:text-[100px] leading-[0.9] font-bold tracking-tighter text-[#7DD3FC] max-w-[1400px]"
             style={{
               fontFeatureSettings: "'kern' 1",
               textShadow: "0 2px 28px rgba(0,0,0,0.65), 0 0 20px rgba(77,218,255,0.3)",
             }}
           >
-            Insurance built for the onchain economy
+            Institutional-grade<br />crypto insurance
           </h1>
         </div>
 
