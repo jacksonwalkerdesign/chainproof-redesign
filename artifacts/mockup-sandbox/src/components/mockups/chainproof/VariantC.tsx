@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, ChevronRight, Lock, Shield, Cpu, Activity, Mail } from "lucide-react";
 import { ChainproofFooter } from "./_shared/ChainproofLayout";
 import heroBg from "@/assets/hero-bg.png";
-import dotsOverlay from "@/assets/dots-overlay.png";
+import dotsOverlay from "@/assets/dots_1776449895128.png";
 
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
@@ -105,12 +105,16 @@ export function VariantC() {
           }}
         />
 
-        {/* Dots overlay — img so mix-blend-mode blends against all rendered layers */}
-        <img
-          src={dotsOverlay}
-          alt=""
+        {/* Dots overlay — tiling div so dots stay square at natural aspect ratio */}
+        <div
           className="absolute inset-0 w-full h-full pointer-events-none z-[3]"
-          style={{ objectFit: "fill", opacity: 0.45, mixBlendMode: "screen" }}
+          style={{
+            backgroundImage: `url(${dotsOverlay})`,
+            backgroundRepeat: "repeat",
+            backgroundSize: "auto",
+            opacity: 0.45,
+            mixBlendMode: "screen",
+          }}
         />
 
         {/* Film-stock grain — low-frequency, coarse */}
