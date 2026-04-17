@@ -8,8 +8,8 @@ import dotsOverlay from "@/assets/dots-overlay.png";
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
 const glassCardCyan = {
-  background: "rgba(255,255,255,0.025)",
-  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.14), 0 0 0 0.5px rgba(77,218,255,0.07)",
+  background: "rgba(5,10,30,0.45)",
+  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.14), 0 0 0 0.5px rgba(77,218,255,0.12)",
   backdropFilter: "blur(50px)",
   WebkitBackdropFilter: "blur(50px)",
 } as const;
@@ -168,7 +168,7 @@ export function VariantB() {
                 <div key={i} className="p-6 flex flex-col gap-2 rounded" style={glassCardCyan}>
                   <stat.icon className="h-5 w-5 text-[#4DDAFF]" />
                   <span className="text-2xl font-bold text-slate-50 mt-2 tracking-tight">{stat.value}</span>
-                  <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">{stat.label}</span>
+                  <span className="text-xs text-slate-300 uppercase tracking-wider font-semibold">{stat.label}</span>
                 </div>
               ))}
             </motion.div>
