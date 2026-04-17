@@ -48,7 +48,14 @@ export function VariantB() {
               backgroundSize: "cover",
               backgroundPosition: "left center",
               backgroundRepeat: "no-repeat",
+              filter: "hue-rotate(-30deg) saturate(0.85)",
             }}
+          />
+
+          {/* Blue tint overlay — screens in blue to counter green/pink cast */}
+          <div
+            className="absolute inset-0 pointer-events-none z-[1]"
+            style={{ background: "rgba(20, 60, 200, 0.28)", mixBlendMode: "screen" }}
           />
 
           {/* Bottom fade — blends image edge into page background */}

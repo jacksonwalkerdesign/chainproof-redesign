@@ -71,7 +71,13 @@ export function VariantC() {
           src={heroBg}
           alt=""
           className="absolute inset-0 w-full h-full pointer-events-none z-0"
-          style={{ objectFit: "cover", objectPosition: "center center" }}
+          style={{ objectFit: "cover", objectPosition: "center center", filter: "hue-rotate(-30deg) saturate(0.85)" }}
+        />
+
+        {/* Blue tint overlay — screens in blue to counter green/pink cast */}
+        <div
+          className="absolute inset-0 pointer-events-none z-[1]"
+          style={{ background: "rgba(20, 60, 200, 0.28)", mixBlendMode: "screen" }}
         />
 
         {/* Bottom fade — image bleeds into page black */}
