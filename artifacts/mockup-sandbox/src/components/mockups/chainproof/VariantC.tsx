@@ -60,7 +60,6 @@ export function VariantC() {
           </div>
         </nav>
       </div>
-
       {/* Hero Section */}
       <section
         id="home"
@@ -142,10 +141,7 @@ export function VariantC() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.22, ease: "easeOut" }}
-          >
-            Institutional-grade coverage for DeFi protocols, digital asset custodians, and exchanges. Backed by global
-            reinsurers.
-          </motion.p>
+          >Chainproof is a Bermuda-regulated insurer providing institutional-grade deposit insurance for digital assets in DeFi, alongside coverage for slashing, custody, crime, and D&O exposures.</motion.p>
 
           <motion.div
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
@@ -190,7 +186,6 @@ export function VariantC() {
           </motion.div>
         </div>
       </section>
-
       {/* Lines of Business Section */}
       <section id="lines-of-business" className="px-4 py-32 md:py-48">
         <div className="max-w-6xl mx-auto">
@@ -266,7 +261,6 @@ export function VariantC() {
           </div>
         </div>
       </section>
-
       {/* Why Chainproof Section */}
       <section className="px-4 py-32 md:py-48 bg-black">
         <div className="max-w-5xl mx-auto">
@@ -302,7 +296,6 @@ export function VariantC() {
           </div>
         </div>
       </section>
-
       {/* Careers Section */}
       <section id="careers" className="px-4 py-32 md:py-48 border-t border-white/[0.06]">
         <div className="max-w-4xl mx-auto">
@@ -351,7 +344,6 @@ export function VariantC() {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="px-4 py-32 md:py-48 border-t border-white/[0.06] text-center relative overflow-hidden">
         <div
@@ -375,7 +367,6 @@ export function VariantC() {
           </button>
         </div>
       </section>
-
       <ChainproofFooter
         bgClass="bg-black"
         borderClass="border-white/[0.06]"
