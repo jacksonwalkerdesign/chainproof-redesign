@@ -36,7 +36,6 @@ export function VariantB() {
         ctaClass="bg-[#4DDAFF] hover:bg-white text-black font-semibold rounded-sm border-0 text-xs uppercase tracking-widest px-5 py-2 transition-colors"
         logoAccentClass="text-[#4DDAFF]"
       />
-
       <main>
         {/* Hero Section */}
         <section id="home" className="pt-44 pb-16 px-6 border-b border-white/[0.06] relative overflow-hidden min-h-[130vh]">
@@ -134,10 +133,7 @@ export function VariantB() {
               className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed"
               style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
               variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } } }}
-            >
-              Deposit insurance and institutional-grade coverage for DeFi protocols and exchanges — from a regulated
-              insurer purpose-built for digital assets.
-            </motion.p>
+            >Chainproof is a Bermuda-regulated insurer providing institutional-grade deposit insurance for digital assets in DeFi, alongside coverage for slashing, custody, crime, and D&O exposures.</motion.p>
 
             <motion.div
               className="flex flex-wrap items-center gap-4 mb-16"
@@ -388,7 +384,6 @@ export function VariantB() {
           </div>
         </section>
       </main>
-
       <ChainproofFooter
         bgClass="bg-[#050505]"
         borderClass="border-white/[0.06]"
