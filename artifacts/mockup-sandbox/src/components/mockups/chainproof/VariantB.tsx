@@ -157,7 +157,7 @@ export function VariantB() {
                 { label: "Specialist Insurance Products", value: "4", icon: Activity },
                 { label: "Insurer", value: "Bermuda-Regulated", icon: Shield },
                 { label: "Architecture", value: "Web3 Native", icon: Lock },
-                { label: "Capacity", value: "$50M+", icon: Fingerprint },
+                { label: "Underwriting", value: "Disciplined", icon: Fingerprint },
               ].map((stat, i) => (
                 <div key={i} className="p-6 flex flex-col gap-2 rounded" style={glassCardCyan}>
                   <stat.icon className="h-5 w-5 text-[#4DDAFF]" />
