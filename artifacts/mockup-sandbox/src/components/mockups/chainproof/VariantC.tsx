@@ -150,7 +150,7 @@ export function VariantC() {
             transition={{ duration: 0.7, delay: 0.38, ease: "easeOut" }}
           >
             <button className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors">
-              Get covered <ArrowRight className="w-4 h-4" />
+              Explore coverage <ArrowRight className="w-4 h-4" />
             </button>
             <button
               className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.06]"
