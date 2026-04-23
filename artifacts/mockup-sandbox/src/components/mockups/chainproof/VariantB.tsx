@@ -155,7 +155,7 @@ export function VariantB() {
             >
               {[
                 { label: "Specialist Insurance Products", value: "4", icon: Activity },
-                { label: "Status", value: "Regulated Insurer", icon: Shield },
+                { label: "Insurer", value: "Bermuda-Regulated", icon: Shield },
                 { label: "Architecture", value: "Web3 Native", icon: Lock },
                 { label: "Capacity", value: "$50M+", icon: Fingerprint },
               ].map((stat, i) => (
