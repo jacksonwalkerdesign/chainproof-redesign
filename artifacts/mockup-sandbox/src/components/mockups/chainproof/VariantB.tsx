@@ -154,7 +154,7 @@ export function VariantB() {
               variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } } }}
             >
               {[
-                { label: "Insurance Products", value: "4", icon: Activity },
+                { label: "Specialist Insurance Products", value: "4", icon: Activity },
                 { label: "Status", value: "Regulated Insurer", icon: Shield },
                 { label: "Architecture", value: "Web3 Native", icon: Lock },
                 { label: "Capacity", value: "$50M+", icon: Fingerprint },
