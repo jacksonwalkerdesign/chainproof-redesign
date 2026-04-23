@@ -145,9 +145,7 @@ export function VariantB() {
               <button
                 className="px-6 py-3 rounded font-semibold transition-colors text-slate-50 hover:bg-white/[0.05]"
                 style={glassButton}
-              >
-                View Underwriting Metrics
-              </button>
+              >Request a Conversation</button>
             </motion.div>
 
             {/* Metrics Row — high-refraction glass cards */}
