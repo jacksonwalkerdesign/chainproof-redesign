@@ -155,9 +155,7 @@ export function VariantC() {
             <button
               className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.06]"
               style={glassCard}
-            >
-              Read the documentation
-            </button>
+            >Request a Conversation</button>
           </motion.div>
 
           <motion.div
