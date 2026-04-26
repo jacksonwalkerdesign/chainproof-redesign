@@ -220,6 +220,10 @@ export default function Home() {
               className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors z-10 hover:bg-white/[0.02]"
               style={glassCardElevated}
             >
+              {/* Featured pill */}
+              <span className="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase text-[#4DDAFF] rounded-full" style={{ background: "rgba(77,218,255,0.12)", border: "0.5px solid rgba(77,218,255,0.3)" }}>
+                Featured
+              </span>
               <div className="p-3 mb-6 rounded-xl" style={glassCardElevated}>
                 <Lock className="w-6 h-6 text-[#4DDAFF]" />
               </div>
@@ -265,6 +269,9 @@ export default function Home() {
                 <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow group-hover:text-gray-300 transition-colors">
                   {body}
                 </p>
+                <button className="flex items-center text-sm font-medium text-gray-500 gap-1 group-hover:gap-2 group-hover:text-gray-300 transition-all">
+                  Learn more <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </button>
               </div>
             ))}
           </div>
