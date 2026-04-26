@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Chainproof"
+version = "1.0.0"
+id = "artifacts/chainproof"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23480
+
+[services.development]
+run = "pnpm --filter @workspace/chainproof run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/chainproof", "run", "build" ]
+publicDir = "artifacts/chainproof/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23480"
+BASE_PATH = "/"
