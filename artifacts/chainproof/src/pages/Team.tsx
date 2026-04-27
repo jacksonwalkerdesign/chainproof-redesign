@@ -147,8 +147,15 @@ export default function Team() {
             {team.map(({ name, role, initials, photo, bio }) => (
               <div
                 key={name}
-                className="group p-8 rounded-2xl flex flex-col items-center text-center transition-all duration-300 hover:bg-white/[0.02]"
-                style={glassCard}
+                className="group p-8 rounded-2xl flex flex-col items-center text-center transition-all duration-300"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  boxShadow: "0 0 0 0.5px rgba(255,255,255,0.08)",
+                  backdropFilter: "blur(50px)",
+                  WebkitBackdropFilter: "blur(50px)",
+                  isolation: "isolate",
+                  overflow: "hidden",
+                }}
               >
                 <TeamAvatar initials={initials} photo={photo} name={name} />
                 <h3 className="text-base font-semibold text-white tracking-tight mb-1">
