@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { motion } from "framer-motion";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -13,11 +14,30 @@ export default function Privacy() {
         <div className="max-w-[800px] mx-auto">
 
           <div className="mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4DDAFF] mb-4">Legal</p>
-            <h1 className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-4">
+            <motion.p
+              className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4DDAFF] mb-4"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.05, ease: "easeOut" }}
+            >
+              Legal
+            </motion.p>
+            <motion.h1
+              className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-4"
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
+            >
               Privacy Policy
-            </h1>
-            <p className="text-sm text-gray-500">Last updated: 2024</p>
+            </motion.h1>
+            <motion.p
+              className="text-sm text-gray-500"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.28, ease: "easeOut" }}
+            >
+              Last updated: 2024
+            </motion.p>
           </div>
 
           <div

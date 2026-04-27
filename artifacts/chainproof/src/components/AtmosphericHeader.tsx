@@ -37,18 +37,33 @@ export default function AtmosphericHeader({ eyebrow, title, subtitle }: Props) {
 
       <div className="relative z-10 max-w-3xl mx-auto">
         {eyebrow && (
-          <p className="mb-4 font-mono text-[10px] tracking-widest uppercase text-gray-400">{eyebrow}</p>
+          <motion.p
+            className="mb-4 font-mono text-[10px] tracking-widest uppercase text-gray-400"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.05, ease: "easeOut" }}
+          >
+            {eyebrow}
+          </motion.p>
         )}
-        <h1
+        <motion.h1
           className="text-4xl md:text-6xl font-medium tracking-tight text-white"
           style={{ textShadow: "0 2px 24px rgba(0,0,0,0.6)" }}
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: eyebrow ? 0.15 : 0.05, ease: "easeOut" }}
         >
           {title}
-        </h1>
+        </motion.h1>
         {subtitle && (
-          <p className="mt-5 text-base md:text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+          <motion.p
+            className="mt-5 text-base md:text-lg text-white/70 leading-relaxed max-w-xl mx-auto"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+          >
             {subtitle}
-          </p>
+          </motion.p>
         )}
       </div>
     </div>
