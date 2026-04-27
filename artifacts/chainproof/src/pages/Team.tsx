@@ -90,32 +90,33 @@ function TeamAvatar({
   name: string;
 }) {
   return (
-    <div className="relative w-20 h-20 mb-5 shrink-0">
-      {/* Background: large blurred initials on a glass tile */}
+    <div className="relative w-[76px] h-[76px] mb-5 shrink-0">
+      {/* Full-circle glass background — initials visible as a subtle ring layer */}
       <div
-        className="absolute inset-0 rounded-2xl flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:opacity-100"
+        className="absolute inset-0 rounded-full flex items-center justify-center overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, rgba(68,111,225,0.28) 0%, rgba(20,50,160,0.18) 100%)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.12), 0 0 0 0.5px rgba(68,111,225,0.35)",
+          background: "linear-gradient(135deg, rgba(68,111,225,0.32) 0%, rgba(20,50,160,0.20) 100%)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px rgba(100,150,255,0.5), 0 0 0 2px rgba(68,111,225,0.12)",
           backdropFilter: "blur(8px)",
           WebkitBackdropFilter: "blur(8px)",
         }}
       >
         <span
-          className="text-5xl font-black text-white/[0.13] group-hover:text-white/[0.22] transition-colors duration-300 select-none leading-none"
+          className="text-4xl font-black text-white/[0.12] group-hover:text-white/[0.24] transition-colors duration-300 select-none leading-none"
           style={{ letterSpacing: "-0.04em" }}
         >
           {initials}
         </span>
       </div>
 
-      {/* Circular photo — sits on top of the initials tile */}
+      {/* Circular photo — centered, slightly inset so the ring shows */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div
-          className="w-[62px] h-[62px] rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105"
+          className="w-[64px] h-[64px] rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-[1.06]"
           style={{
             boxShadow:
-              "0 0 0 1.5px rgba(68,111,225,0.5), 0 0 0 3px rgba(68,111,225,0.12), 0 8px 24px rgba(0,0,0,0.55)",
+              "0 4px 20px rgba(0,0,0,0.65), 0 1px 0 rgba(255,255,255,0.06) inset",
           }}
         >
           <img
@@ -146,14 +147,14 @@ export default function Team() {
             {team.map(({ name, role, initials, photo, bio }) => (
               <div
                 key={name}
-                className="group p-8 rounded-2xl flex flex-col transition-all duration-300 hover:bg-white/[0.02]"
+                className="group p-8 rounded-2xl flex flex-col items-center text-center transition-all duration-300 hover:bg-white/[0.02]"
                 style={glassCard}
               >
                 <TeamAvatar initials={initials} photo={photo} name={name} />
-                <h3 className="text-base font-semibold text-white tracking-tight mb-0.5">
+                <h3 className="text-base font-semibold text-white tracking-tight mb-1">
                   {name}
                 </h3>
-                <p className="text-xs font-medium text-[#4DDAFF] mb-4 uppercase tracking-wider">
+                <p className="text-[11px] font-semibold text-[#4DDAFF] mb-4 uppercase tracking-[0.12em]">
                   {role}
                 </p>
                 <p className="text-sm text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
