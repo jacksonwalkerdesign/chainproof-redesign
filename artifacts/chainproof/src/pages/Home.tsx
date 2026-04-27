@@ -116,8 +116,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.52, ease: "easeOut" }}
           >
-            <div
-              className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full cursor-pointer hover:bg-white/[0.08] transition-colors"
+            <a
+              href="/products#deposit-insurance"
+              className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-300 rounded-full hover:bg-white/[0.08] transition-colors no-underline"
               style={glassCard}
             >
               <span className="flex items-center justify-center w-4 h-4 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]">
@@ -128,7 +129,7 @@ export default function Home() {
               <span className="flex items-center text-white hover:underline">
                 Learn more <ChevronRight className="w-3 h-3 ml-1" />
               </span>
-            </div>
+            </a>
             <p className="font-mono text-[10px] md:text-xs text-gray-400 tracking-wider">
               REGULATED BY THE BERMUDA MONETARY AUTHORITY &nbsp;·&nbsp; BERMUDA &nbsp;·&nbsp; EST. 2022
             </p>
