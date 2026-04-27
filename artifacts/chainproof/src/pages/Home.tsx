@@ -98,16 +98,15 @@ export default function Home() {
           >
             <a
               href="/products"
-              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors"
+              className="cp-btn cp-btn-white flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full"
             >
-              Explore coverage <ArrowRight className="w-4 h-4" />
+              Explore coverage <span className="cp-arrow flex items-center"><ArrowRight className="w-4 h-4" /></span>
             </a>
             <a
               href="mailto:inquiries@chainproof.co"
-              className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.06]"
-              style={glassCard}
+              className="cp-btn cp-btn-glass flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full"
             >
-              Request a conversation
+              Request a conversation <span className="cp-arrow flex items-center"><ArrowRight className="w-4 h-4" /></span>
             </a>
           </motion.div>
 
