@@ -21,7 +21,7 @@ export default function Footer() {
               <img src={logo} alt="Chainproof" className="h-5 w-auto opacity-70" />
             </a>
           </div>
-          <div className="flex flex-wrap justify-center gap-8 text-sm font-medium">
+          <div className="flex flex-wrap justify-center gap-6 text-xs font-normal">
             {links.map(({ label, href }) => (
               <a
                 key={label}
