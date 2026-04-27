@@ -42,7 +42,7 @@ export default function Home() {
       {/* Hero */}
       <section
         id="home"
-        className="relative flex flex-col items-center justify-start min-h-[130vh] px-4 pt-[22vh] pb-48 text-center overflow-hidden"
+        className="relative flex flex-col items-center justify-start min-h-[130vh] px-4 pt-[22vh] pb-20 text-center overflow-hidden"
       >
         <motion.img
           src={heroBg}
@@ -134,7 +134,7 @@ export default function Home() {
       </section>
 
       {/* Products Section */}
-      <section id="products" className="px-4 py-32 md:py-48">
+      <section id="products" className="px-4 pt-16 pb-24 md:pt-20 md:pb-32">
         <div className="max-w-5xl mx-auto">
           <div className="mb-20 text-center">
             <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white" style={{ fontFeatureSettings: "'kern' 1" }}>
@@ -188,7 +188,7 @@ export default function Home() {
       </section>
 
       {/* Why Chainproof */}
-      <section className="px-4 py-32 md:py-48 bg-black">
+      <section className="px-4 pt-16 pb-24 md:pt-20 md:pb-32 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
