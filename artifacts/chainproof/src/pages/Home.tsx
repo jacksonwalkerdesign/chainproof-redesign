@@ -1,78 +1,49 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, ArrowRight, ChevronRight, Lock, Shield, Cpu, Activity, Mail } from "lucide-react";
+import { ShieldCheck, ArrowRight, ChevronRight, Lock, Shield, Cpu, Activity } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
 import dotsOverlay from "@/assets/dots.png";
-import logo from "@/assets/logo.svg";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import { glassCard, glassCardElevated, GRAIN } from "@/lib/design";
 
-const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
-
-const glassCard = {
-  background: "rgba(255,255,255,0.05)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 0.5px rgba(255,255,255,0.08)",
-  backdropFilter: "blur(50px)",
-  WebkitBackdropFilter: "blur(50px)",
-} as const;
-
-const glassCardElevated = {
-  background: "rgba(255,255,255,0.05)",
-  boxShadow: "inset 0 1px 0 rgba(77,218,255,0.3), 0 0 0 0.5px rgba(77,218,255,0.12)",
-  backdropFilter: "blur(50px)",
-  WebkitBackdropFilter: "blur(50px)",
-} as const;
+const products = [
+  {
+    icon: Lock,
+    title: "Deposit Insurance",
+    body: "First-loss protection for digital asset deposits against smart contract exploits, protocol failures, and custodial insolvency events across DeFi and CeFi infrastructure.",
+    featured: true,
+  },
+  {
+    icon: Shield,
+    title: "D&O Insurance",
+    body: "Directors & Officers liability tailored for the distinct regulatory exposures of digital asset companies, covering regulatory investigations, securities claims, and derivative actions.",
+    featured: false,
+  },
+  {
+    icon: Cpu,
+    title: "Slashing Insurance",
+    body: "First-party indemnification for validators and institutional stakers against financial losses arising from protocol-enforced slashing events on Proof-of-Stake networks.",
+    featured: false,
+  },
+  {
+    icon: Activity,
+    title: "Crime Insurance",
+    body: "Comprehensive first-party coverage against internal theft, social engineering, fraudulent instruction, and cyber-crime targeting digital asset treasuries and operational accounts.",
+    featured: false,
+  },
+];
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white/20">
+      <Nav />
 
-      {/* Floating Nav */}
-      <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
-        <nav
-          className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 0.5px rgba(255,255,255,0.1)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-          }}
-        >
-          <div className="flex items-center pl-2">
-            <img src={logo} alt="Chainproof" className="h-5 w-auto" />
-          </div>
-
-          <div className="hidden md:flex items-center gap-6">
-            {[
-              { label: "Home", href: "#home" },
-              { label: "Lines of Business", href: "#lines-of-business" },
-              { label: "Careers", href: "#careers" },
-            ].map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                className="text-sm font-medium text-gray-400 transition-colors hover:text-white"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center pr-1">
-            <a
-              href="#contact"
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-black transition-colors bg-white rounded-full hover:bg-gray-100"
-            >
-              Get in touch <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </nav>
-      </div>
-
-      {/* Hero Section */}
+      {/* Hero */}
       <section
         id="home"
         className="relative flex flex-col items-center justify-start min-h-[130vh] px-4 pt-[22vh] pb-48 text-center overflow-hidden"
       >
-        {/* Hero background image */}
         <motion.img
           src={heroBg}
           alt=""
@@ -82,60 +53,22 @@ export default function Home() {
           animate={{ scale: 1.04, x: [0, 8, 2, -6, 0], y: [0, -3, 5, 2, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", times: [0, 0.3, 0.55, 0.8, 1] }}
         />
-
-        {/* Color-replace overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[1]"
-          style={{ background: "rgba(12, 48, 180, 0.88)", mixBlendMode: "color" }}
-        />
-
-        {/* Electric blue glow — breathing animation */}
+        <div className="absolute inset-0 pointer-events-none z-[1]" style={{ background: "rgba(12,48,180,0.88)", mixBlendMode: "color" }} />
         <motion.div
           className="absolute inset-0 pointer-events-none z-[1]"
-          style={{ background: "rgba(40, 100, 255, 0.22)", mixBlendMode: "screen" }}
+          style={{ background: "rgba(40,100,255,0.22)", mixBlendMode: "screen" }}
           animate={{ opacity: [1, 0.42, 1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
-
-        {/* Bottom fade */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-[40vh] pointer-events-none z-[1]"
-          style={{ background: "linear-gradient(to bottom, transparent 0%, #000000 100%)" }}
-        />
-
-        {/* Scrim */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[2]"
-          style={{
-            background: "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.04) 100%)",
-          }}
-        />
-
-        {/* Dots overlay */}
-        <div
-          className="absolute inset-0 w-full h-full pointer-events-none z-[3]"
-          style={{
-            backgroundImage: `url(${dotsOverlay})`,
-            backgroundRepeat: "repeat-y",
-            backgroundSize: "100%",
-            opacity: 0.45,
-            mixBlendMode: "screen",
-          }}
-        />
-
-        {/* Film-stock grain */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[4]"
-          style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }}
-        />
+        <div className="absolute bottom-0 left-0 right-0 h-[40vh] pointer-events-none z-[1]" style={{ background: "linear-gradient(to bottom, transparent 0%, #000000 100%)" }} />
+        <div className="absolute inset-0 pointer-events-none z-[2]" style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.04) 100%)" }} />
+        <div className="absolute inset-0 w-full h-full pointer-events-none z-[3]" style={{ backgroundImage: `url(${dotsOverlay})`, backgroundRepeat: "repeat-y", backgroundSize: "100%", opacity: 0.45, mixBlendMode: "screen" }} />
+        <div className="absolute inset-0 pointer-events-none z-[4]" style={{ backgroundImage: GRAIN, opacity: 0.055, mixBlendMode: "overlay" }} />
 
         <div className="flex flex-col items-center max-w-5xl mx-auto z-10">
           <motion.h1
             className="text-6xl md:text-8xl lg:text-[100px] leading-[1.05] font-medium tracking-tight text-white mb-8"
-            style={{
-              fontFeatureSettings: "'kern' 1",
-              textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)",
-            }}
+            style={{ fontFeatureSettings: "'kern' 1", textShadow: "0 2px 24px rgba(0,0,0,0.6), 0 0 20px rgba(77,218,255,0.25)" }}
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.05, ease: "easeOut" }}
@@ -160,13 +93,13 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.38, ease: "easeOut" }}
           >
             <a
-              href="#lines-of-business"
+              href="/#products"
               className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors"
             >
               Explore coverage <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="#contact"
+              href="mailto:inquiries@chainproof.co"
               className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full transition-colors hover:bg-white/[0.06]"
               style={glassCard}
             >
@@ -193,7 +126,6 @@ export default function Home() {
                 Learn more <ChevronRight className="w-3 h-3 ml-1" />
               </span>
             </div>
-
             <p className="font-mono text-[10px] md:text-xs text-gray-400 tracking-wider">
               REGULATED BY THE BERMUDA MONETARY AUTHORITY &nbsp;·&nbsp; BERMUDA &nbsp;·&nbsp; EST. 2022
             </p>
@@ -201,76 +133,53 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Lines of Business Section */}
-      <section id="lines-of-business" className="px-4 py-32 md:py-48">
-        <div className="max-w-6xl mx-auto">
+      {/* Products Section */}
+      <section id="products" className="px-4 py-32 md:py-48">
+        <div className="max-w-5xl mx-auto">
           <div className="mb-20 text-center">
-            <h2
-              className="text-3xl md:text-4xl font-medium tracking-tight text-white"
-              style={{ fontFeatureSettings: "'kern' 1" }}
-            >
-              Coverage products
+            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white" style={{ fontFeatureSettings: "'kern' 1" }}>
+              Products
             </h2>
-            <p className="mt-4 text-gray-400">Comprehensive protection tailored for digital asset infrastructure.</p>
+            <p className="mt-4 text-gray-400 max-w-xl mx-auto">
+              Specialist insurance capacity for the full spectrum of digital asset risk.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* Elevated Lead Product */}
-            <div
-              className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors z-10 hover:bg-white/[0.02]"
-              style={glassCardElevated}
-            >
-              {/* Featured pill */}
-              <span className="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase text-[#4DDAFF] rounded-full" style={{ background: "rgba(77,218,255,0.12)", border: "0.5px solid rgba(77,218,255,0.3)" }}>
-                Featured
-              </span>
-              <div className="p-3 mb-6 rounded-xl" style={glassCardElevated}>
-                <Lock className="w-6 h-6 text-[#4DDAFF]" />
-              </div>
-              <h3 className="mb-3 text-lg font-medium text-white tracking-tight">Deposit Insurance</h3>
-              <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow">
-                Protection against loss of digital assets due to smart contract exploits, hacks, or operational
-                failures in DeFi and CeFi.
-              </p>
-              <button className="flex items-center text-sm font-medium text-[#4DDAFF] gap-1 group-hover:gap-2 transition-all">
-                Learn more <ArrowRight className="w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity" />
-              </button>
-            </div>
-
-            {/* Standard Products */}
-            {[
-              {
-                icon: Shield,
-                title: "D&O Insurance",
-                body: "Directors & Officers liability coverage specialized for the unique regulatory and legal risks of Web3 companies.",
-              },
-              {
-                icon: Cpu,
-                title: "Slashing Insurance",
-                body: "Mitigates financial loss for validators and delegators resulting from protocol-level slashing events on PoS networks.",
-              },
-              {
-                icon: Activity,
-                title: "Crime Insurance",
-                body: "First-party protection against internal theft, social engineering, and cyber-crime targeting digital asset treasuries.",
-              },
-            ].map(({ icon: Icon, title, body }, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {products.map(({ icon: Icon, title, body, featured }, i) => (
               <div
                 key={i}
-                className="group p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.03]"
-                style={glassCard}
+                className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.02]"
+                style={featured ? glassCardElevated : glassCard}
               >
-                <div className="p-3 mb-6 rounded-xl" style={glassCard}>
-                  <Icon className="w-6 h-6 text-gray-300 group-hover:text-white transition-colors" />
+                {featured && (
+                  <span
+                    className="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-semibold tracking-widest uppercase text-[#4DDAFF] rounded-full"
+                    style={{ background: "rgba(77,218,255,0.12)", border: "0.5px solid rgba(77,218,255,0.3)" }}
+                  >
+                    Featured
+                  </span>
+                )}
+                <div className="p-3 mb-6 rounded-xl" style={featured ? glassCardElevated : glassCard}>
+                  <Icon className={`w-6 h-6 ${featured ? "text-[#4DDAFF]" : "text-gray-300 group-hover:text-white transition-colors"}`} />
                 </div>
-                <h3 className="mb-3 text-lg font-medium text-gray-200 group-hover:text-white transition-colors tracking-tight">
+                <h3 className={`mb-3 text-lg font-medium tracking-tight ${featured ? "text-white" : "text-gray-200 group-hover:text-white transition-colors"}`}>
                   {title}
                 </h3>
                 <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow group-hover:text-gray-300 transition-colors">
                   {body}
                 </p>
-                <button className="flex items-center text-sm font-medium text-gray-500 gap-1 group-hover:gap-2 group-hover:text-gray-300 transition-all">
-                  Learn more <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <button
+                  className={`flex items-center text-sm font-medium gap-1 group-hover:gap-2 transition-all ${
+                    featured
+                      ? "text-[#4DDAFF]"
+                      : "text-gray-500 group-hover:text-gray-300"
+                  }`}
+                >
+                  Learn more{" "}
+                  <ArrowRight
+                    className={`w-4 h-4 transition-opacity ${featured ? "opacity-60 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+                  />
                 </button>
               </div>
             ))}
@@ -278,7 +187,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Chainproof Section */}
+      {/* Why Chainproof */}
       <section className="px-4 py-32 md:py-48 bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
@@ -286,17 +195,17 @@ export default function Home() {
               {
                 icon: ShieldCheck,
                 title: "Fully Regulated",
-                body: "Licensed by the Bermuda Monetary Authority. We operate with strict compliance, capital requirements, and transparency standards.",
+                body: "Licensed by the Bermuda Monetary Authority. We operate to strict capital adequacy, compliance, and transparency standards.",
               },
               {
                 icon: Activity,
                 title: "Onchain Expertise",
-                body: "Our underwriting engine evaluates smart contract code, protocol economics, and historical onchain data to price risk accurately.",
+                body: "Our underwriting methodology evaluates smart contract code, protocol economics, and historical onchain data to price risk with precision.",
               },
               {
                 icon: Lock,
-                title: "Deep Capacity",
-                body: "Backed by leading global reinsurers. We provide meaningful limits to secure even the largest digital asset custodians and protocols.",
+                title: "Institutional Capacity",
+                body: "Supported by leading global reinsurers, we provide meaningful policy limits to protect the largest digital asset custodians and protocols.",
               },
             ].map(({ icon: Icon, title, body }, i) => (
               <div key={i} className="flex flex-col items-start">
@@ -311,69 +220,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Careers Section */}
-      <section id="careers" className="px-4 py-32 md:py-48 border-t border-white/[0.06]">
-        <div className="max-w-4xl mx-auto">
-          <div className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white">Join the team</h2>
-            <p className="mt-4 text-gray-400">Help us underwrite the future of finance.</p>
-          </div>
-
-          <div className="flex flex-col mb-12">
-            {[
-              { role: "Smart Contract Underwriter", dept: "Risk", loc: "Remote / Global" },
-              { role: "Actuary, Digital Assets", dept: "Actuarial", loc: "Remote / US" },
-              { role: "Senior Rust Developer", dept: "Engineering", loc: "Remote / Global" },
-              { role: "Head of Compliance", dept: "Legal", loc: "Bermuda" },
-            ].map((job, i) => (
-              <a
-                key={i}
-                href="mailto:careers@chainproof.co"
-                className="group flex flex-col md:flex-row md:items-center justify-between py-6 -mx-4 px-4 rounded-lg transition-colors hover:bg-white/[0.02]"
-                style={{ borderBottom: "0.5px solid rgba(255,255,255,0.06)" }}
-              >
-                <div className="mb-2 md:mb-0">
-                  <h4 className="text-lg font-medium text-white group-hover:text-[#4DDAFF] transition-colors tracking-tight">
-                    {job.role}
-                  </h4>
-                </div>
-                <div className="flex items-center gap-6 text-sm text-gray-400 font-medium">
-                  <span className="w-24">{job.dept}</span>
-                  <span className="w-32 text-right">{job.loc}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3 p-4 rounded-xl w-fit" style={glassCard}>
-            <Mail className="w-4 h-4 text-gray-400" />
-            <span className="text-sm text-gray-300">
-              Don't see a fit? Reach out at{" "}
-              <a href="mailto:careers@chainproof.co" className="text-white hover:underline">
-                careers@chainproof.co
-              </a>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section id="contact" className="px-4 py-32 md:py-48 border-t border-white/[0.06] text-center relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse at 50% 0%, rgba(0,82,255,0.12) 0%, transparent 60%)",
-          }}
-        />
+      {/* CTA */}
+      <section className="px-4 py-32 md:py-48 border-t border-white/[0.06] text-center relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(0,82,255,0.12) 0%, transparent 60%)" }} />
         <div className="max-w-2xl mx-auto relative z-10">
-          <h2
-            className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6"
-            style={{ fontFeatureSettings: "'kern' 1" }}
-          >
+          <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6" style={{ fontFeatureSettings: "'kern' 1" }}>
             Secure your protocol today.
           </h2>
           <p className="text-xl text-gray-400 mb-12">
-            Get comprehensive coverage tailored to your specific risk profile.
+            Bespoke coverage structured around your specific risk profile and balance sheet.
           </p>
           <a
             href="mailto:inquiries@chainproof.co"
@@ -384,35 +239,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/[0.06] py-12 px-6 bg-black">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
-            <div className="flex items-center">
-              <img src={logo} alt="Chainproof" className="h-5 w-auto opacity-70" />
-            </div>
-            <div className="flex flex-wrap justify-center gap-8 text-sm font-medium">
-              {[
-                { label: "Home", href: "#home" },
-                { label: "Lines of Business", href: "#lines-of-business" },
-                { label: "Careers", href: "#careers" },
-                { label: "Privacy Policy", href: "#" },
-                { label: "Terms", href: "#" },
-              ].map(({ label, href }) => (
-                <a key={label} href={href} className="text-gray-400 hover:text-white transition-colors">
-                  {label}
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="text-sm text-gray-600">
-            <p>&copy; {new Date().getFullYear()} Chainproof Insurance Ltd. All rights reserved.</p>
-            <p className="mt-1 text-xs opacity-70">
-              Chainproof Insurance Ltd is regulated by the Bermuda Monetary Authority.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
