@@ -13,24 +13,28 @@ const products = [
     title: "Deposit Insurance",
     body: "First-loss protection for digital asset deposits against smart contract exploits, protocol failures, and custodial insolvency events across DeFi and CeFi infrastructure.",
     featured: true,
+    href: "/products#deposit-insurance",
   },
   {
     icon: Shield,
     title: "D&O Insurance",
     body: "Directors & Officers liability tailored for the distinct regulatory exposures of digital asset companies, covering regulatory investigations, securities claims, and derivative actions.",
     featured: false,
+    href: "/products#dao-insurance",
   },
   {
     icon: Cpu,
     title: "Slashing Insurance",
     body: "First-party indemnification for validators and institutional stakers against financial losses arising from protocol-enforced slashing events on Proof-of-Stake networks.",
     featured: false,
+    href: "/products#slashing-insurance",
   },
   {
     icon: Activity,
     title: "Crime Insurance",
     body: "Comprehensive first-party coverage against internal theft, social engineering, fraudulent instruction, and cyber-crime targeting digital asset treasuries and operational accounts.",
     featured: false,
+    href: "/products#crime-insurance",
   },
 ];
 
@@ -93,7 +97,7 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.38, ease: "easeOut" }}
           >
             <a
-              href="/#products"
+              href="/products"
               className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors"
             >
               Explore coverage <ArrowRight className="w-4 h-4" />
@@ -146,10 +150,11 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {products.map(({ icon: Icon, title, body, featured }, i) => (
-              <div
+            {products.map(({ icon: Icon, title, body, featured, href }, i) => (
+              <a
                 key={i}
-                className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.02]"
+                href={href}
+                className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.02] no-underline"
                 style={featured ? glassCardElevated : glassCard}
               >
                 {featured && (
@@ -169,19 +174,19 @@ export default function Home() {
                 <p className="text-sm text-gray-400 leading-relaxed mb-8 flex-grow group-hover:text-gray-300 transition-colors">
                   {body}
                 </p>
-                <button
+                <span
                   className={`flex items-center text-sm font-medium gap-1 group-hover:gap-2 transition-all ${
                     featured
                       ? "text-[#4DDAFF]"
                       : "text-gray-500 group-hover:text-gray-300"
                   }`}
                 >
-                  Learn more{" "}
+                  About {title}{" "}
                   <ArrowRight
                     className={`w-4 h-4 transition-opacity ${featured ? "opacity-60 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"}`}
                   />
-                </button>
-              </div>
+                </span>
+              </a>
             ))}
           </div>
         </div>

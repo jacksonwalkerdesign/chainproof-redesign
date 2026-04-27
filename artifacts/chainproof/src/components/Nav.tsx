@@ -5,7 +5,7 @@ import { navGlass } from "@/lib/design";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/#products" },
+  { label: "Products", href: "/products" },
   { label: "Team", href: "/team" },
   { label: "Careers", href: "/careers" },
 ];
@@ -33,9 +33,7 @@ export default function Nav() {
         <div className="hidden md:flex items-center gap-6">
           {links.map(({ label, href }) => {
             const isActive =
-              href === "/" || href === "/#products"
-                ? path === "/"
-                : path.startsWith(href);
+              href === "/" ? path === "/" : path.startsWith(href);
             return (
               <a
                 key={label}
