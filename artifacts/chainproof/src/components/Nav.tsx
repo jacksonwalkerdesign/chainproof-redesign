@@ -19,7 +19,7 @@ export default function Nav() {
   const path = getActivePath();
 
   return (
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 vt-main-header">
+    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
       <nav
         className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
         style={navGlass}

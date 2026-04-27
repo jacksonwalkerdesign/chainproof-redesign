@@ -7,21 +7,11 @@ import Terms from "@/pages/Terms";
 
 const path = window.location.pathname.replace(/\/$/, "") || "/";
 
-function Page() {
+export default function App() {
   if (path === "/careers") return <Careers />;
   if (path === "/team") return <Team />;
   if (path === "/products") return <Products />;
   if (path === "/privacy") return <Privacy />;
   if (path === "/terms") return <Terms />;
   return <Home />;
-}
-
-export default function App() {
-  return (
-    <>
-      {/* Persistent dark canvas — captured as site-bg so it never flickers */}
-      <div className="vt-site-bg" style={{ position: "fixed", inset: 0, background: "#000", zIndex: -1 }} />
-      <Page />
-    </>
-  );
 }
