@@ -3,7 +3,7 @@ import logo from "@/assets/logo.svg";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Products", href: "/#products" },
+  { label: "Products", href: "/products" },
   { label: "Team", href: "/team" },
   { label: "Careers", href: "/careers" },
   { label: "Privacy Policy", href: "#" },
