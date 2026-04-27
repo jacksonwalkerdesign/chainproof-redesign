@@ -36,16 +36,23 @@
 }
 
 .nav-glass-pill {
+  background-color: rgba(10, 15, 25, 0.7) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  background: rgba(10, 15, 25, 0.65) !important;
+  z-index: 9999 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
     0 0 0 0.5px rgba(255, 255, 255, 0.1),
-    0 8px 32px rgba(0, 0, 0, 0.4) !important;
-  isolation: isolate;
+    0 8px 32px rgba(0, 0, 0, 0.4);
+  /* NO isolation: isolate — that creates a stacking context and kills backdrop-filter */
+  overflow: visible;
+}
+
+.nav-logo {
+  transform: translateY(3px) !important;
+  display: block;
 }
 
 /* ============================================================

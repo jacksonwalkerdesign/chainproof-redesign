@@ -31,8 +31,7 @@ export default function Nav() {
             <img
               src={logo}
               alt="Chainproof"
-              className="h-5 w-auto"
-              style={{ transform: "translateY(2px)" }}
+              className="nav-logo h-5 w-auto"
             />
           </a>
         </div>
