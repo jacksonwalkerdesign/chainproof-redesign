@@ -105,7 +105,7 @@ export default function Products() {
         subtitle="Specialist insurance capacity designed from the ground up for the exposures of the onchain economy — underwritten by a Bermuda-regulated insurer."
       />
 
-      <section className="px-4 py-24 page-enter">
+      <section className="px-4 py-24">
         <div className="max-w-5xl mx-auto space-y-6">
           {products.map(({ id, icon: Icon, title, tagline, featured, description, details, coveragePoints, eligibility }, i) => (
             <motion.div
