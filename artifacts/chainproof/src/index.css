@@ -24,32 +24,47 @@
    View Transitions
    ============================================================ */
 
-@keyframes vt-fade-out {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes vt-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-}
-
-/* Root page cross-fade with directional slide */
-::view-transition-old(root) {
-  animation: 400ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-out;
-}
-
+/* Root — frozen completely. The base document never slides or fades.
+   This prevents the atmospheric background from animating. */
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: 400ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-in;
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* Nav is a persistent shared element — freeze it during transitions */
+/* Site background — persistent black base layer, never animates */
+::view-transition-old(site-background),
+::view-transition-new(site-background) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Nav — shared persistent element, stays locked at top */
 ::view-transition-old(header-nav),
 ::view-transition-new(header-nav) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Page content — the only thing that moves: 8px slide-up + fade */
+@keyframes vt-content-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: 400ms cubic-bezier(0.4, 0, 0.2, 1) both vt-content-out;
+}
+
+::view-transition-new(page-content) {
+  animation: 400ms cubic-bezier(0.4, 0, 0.2, 1) both vt-content-in;
 }

@@ -19,10 +19,38 @@ export default function App() {
     return () => window.removeEventListener("popstate", handler);
   }, []);
 
-  if (path === "/careers") return <Careers />;
-  if (path === "/team") return <Team />;
-  if (path === "/products") return <Products />;
-  if (path === "/terms") return <Terms />;
-  if (path === "/privacy") return <Privacy />;
-  return <Home />;
+  let page: React.ReactNode;
+  if (path === "/careers") page = <Careers />;
+  else if (path === "/team") page = <Team />;
+  else if (path === "/products") page = <Products />;
+  else if (path === "/terms") page = <Terms />;
+  else if (path === "/privacy") page = <Privacy />;
+  else page = <Home />;
+
+  return (
+    <>
+      {/* Persistent base layer — never transitions, keeps background stable */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "#000",
+          zIndex: 0,
+          viewTransitionName: "site-background",
+        } as React.CSSProperties}
+      />
+
+      {/* Page content — the only element that slides (8px) and fades on route change */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          viewTransitionName: "page-content",
+        } as React.CSSProperties}
+      >
+        {page}
+      </div>
+    </>
+  );
 }
