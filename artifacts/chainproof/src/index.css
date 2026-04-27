@@ -20,7 +20,7 @@
 }
 
 /* ============================================================
-   Nav Glass — forced !important so nothing can override it
+   Nav / Header Glass — locked, cannot be overridden
    ============================================================ */
 
 .nav-glass-wrapper {
@@ -35,13 +35,16 @@
   padding-right: 1rem;
 }
 
+/* Target the <header> element directly */
+header.nav-glass-pill,
 .nav-glass-pill {
-  background: rgba(255, 255, 255, 0.05) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
+  background: rgba(13, 17, 23, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(255, 255, 255, 0.12) !important;
+  isolation: isolate;
   z-index: 9999 !important;
-  overflow: visible;
 }
 
 .nav-logo {

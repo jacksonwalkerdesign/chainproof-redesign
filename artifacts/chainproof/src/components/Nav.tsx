@@ -23,8 +23,9 @@ export default function Nav() {
       className="nav-glass-wrapper"
       style={{ viewTransitionName: "header-nav" } as React.CSSProperties}
     >
-      <nav
+      <header
         className="nav-glass-pill flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full"
+        role="navigation"
       >
         <div className="flex items-center pl-2">
           <a href="/" onClick={(e) => handleLink(e, "/")}>
@@ -63,7 +64,7 @@ export default function Nav() {
             Get in touch <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
-      </nav>
+      </header>
     </div>
   );
 }

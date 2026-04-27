@@ -47,7 +47,7 @@ export default function Home() {
       {/* Hero */}
       <section
         id="home"
-        className="relative flex flex-col items-center justify-start min-h-[130vh] px-4 pt-[22vh] pb-20 text-center overflow-hidden"
+        className="relative flex flex-col items-center justify-start min-h-[130vh] px-4 pt-[22vh] pb-20 text-center overflow-clip"
       >
         <motion.img
           src={heroBg}
