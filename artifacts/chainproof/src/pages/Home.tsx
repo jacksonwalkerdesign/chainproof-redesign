@@ -192,7 +192,7 @@ export default function Home() {
       </section>
 
       {/* Why Chainproof */}
-      <section className="px-4 pt-16 pb-24 md:pt-20 md:pb-32 bg-black">
+      <section className="px-4 py-32 md:py-[160px] bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
@@ -212,12 +212,12 @@ export default function Home() {
                 body: "Supported by leading global reinsurers, we provide meaningful policy limits to protect the largest digital asset custodians and protocols.",
               },
             ].map(({ icon: Icon, title, body }, i) => (
-              <div key={i} className="flex flex-col items-start">
-                <div className="mb-6 p-4 rounded-full" style={glassCard}>
+              <div key={i} className="flex flex-col items-center text-center">
+                <div className="mb-[24px] p-4 rounded-full" style={glassCard}>
                   <Icon className="w-6 h-6 text-white" strokeWidth={1.5} />
                 </div>
                 <h3 className="mb-3 text-xl font-medium text-white tracking-tight">{title}</h3>
-                <p className="text-gray-400 leading-relaxed text-sm">{body}</p>
+                <p className="text-gray-400 leading-relaxed text-sm max-w-[300px]">{body}</p>
               </div>
             ))}
           </div>
