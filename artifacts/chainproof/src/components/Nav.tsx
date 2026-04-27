@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
-import { handleLink } from "@/lib/router";
+import { navGlass } from "@/lib/design";
 
 const links = [
   { label: "Home", href: "/" },
@@ -19,21 +19,14 @@ export default function Nav() {
   const path = getActivePath();
 
   return (
-    <div
-      className="nav-glass-wrapper"
-      style={{ viewTransitionName: "header-nav" } as React.CSSProperties}
-    >
-      <header
-        className="nav-glass-pill flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full"
-        role="navigation"
+    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
+      <nav
+        className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
+        style={navGlass}
       >
         <div className="flex items-center pl-2">
-          <a href="/" onClick={(e) => handleLink(e, "/")}>
-            <img
-              src={logo}
-              alt="Chainproof"
-              className="nav-logo h-5 w-auto"
-            />
+          <a href="/">
+            <img src={logo} alt="Chainproof" className="h-5 w-auto" style={{ transform: "translateY(2px)" }} />
           </a>
         </div>
 
@@ -45,7 +38,6 @@ export default function Nav() {
               <a
                 key={label}
                 href={href}
-                onClick={(e) => handleLink(e, href)}
                 className={`text-sm font-medium transition-colors ${
                   isActive ? "text-white" : "text-gray-400 hover:text-white"
                 }`}
@@ -64,7 +56,7 @@ export default function Nav() {
             Get in touch <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
-      </header>
+      </nav>
     </div>
   );
 }
