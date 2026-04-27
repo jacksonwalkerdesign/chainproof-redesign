@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, ArrowRight, ChevronRight, Lock, Shield, Cpu, Activity, Mail } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
 import dotsOverlay from "@/assets/dots.png";
+import logo from "@/assets/logo.svg";
 
 const GRAIN = `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='1'/></svg>")`;
 
@@ -35,9 +36,8 @@ export default function Home() {
             WebkitBackdropFilter: "blur(24px)",
           }}
         >
-          <div className="flex items-center gap-2 pl-2">
-            <ShieldCheck className="w-5 h-5 text-white" />
-            <span className="text-sm font-semibold tracking-tight text-white">Chainproof</span>
+          <div className="flex items-center pl-2">
+            <img src={logo} alt="Chainproof" className="h-5 w-auto" />
           </div>
 
           <div className="hidden md:flex items-center gap-6">
@@ -388,9 +388,8 @@ export default function Home() {
       <footer className="border-t border-white/[0.06] py-12 px-6 bg-black">
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
-            <div className="flex items-center gap-2 text-white">
-              <ShieldCheck className="w-5 h-5" />
-              <span className="text-base font-bold tracking-tight uppercase text-slate-300">Chainproof</span>
+            <div className="flex items-center">
+              <img src={logo} alt="Chainproof" className="h-5 w-auto opacity-70" />
             </div>
             <div className="flex flex-wrap justify-center gap-8 text-sm font-medium">
               {[
