@@ -192,7 +192,7 @@ export default function Home() {
       </section>
 
       {/* Why Chainproof */}
-      <section className="px-4 py-32 md:py-[160px] bg-black">
+      <section className="px-4 pt-[48px] pb-32 md:pt-[80px] md:pb-[160px] bg-black">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
