@@ -3,6 +3,8 @@ import Home from "@/pages/Home";
 import Careers from "@/pages/Careers";
 import Team from "@/pages/Team";
 import Products from "@/pages/Products";
+import Terms from "@/pages/Terms";
+import Privacy from "@/pages/Privacy";
 
 function getPath() {
   return window.location.pathname.replace(/\/$/, "") || "/";
@@ -20,5 +22,7 @@ export default function App() {
   if (path === "/careers") return <Careers />;
   if (path === "/team") return <Team />;
   if (path === "/products") return <Products />;
+  if (path === "/terms") return <Terms />;
+  if (path === "/privacy") return <Privacy />;
   return <Home />;
 }

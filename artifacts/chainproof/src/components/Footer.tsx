@@ -7,8 +7,8 @@ const links = [
   { label: "Products", href: "/products" },
   { label: "Team", href: "/team" },
   { label: "Careers", href: "/careers" },
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms", href: "#" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Use", href: "/terms" },
 ];
 
 export default function Footer() {
