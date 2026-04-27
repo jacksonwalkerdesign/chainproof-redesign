@@ -26,7 +26,7 @@ export default function Nav() {
       >
         <div className="flex items-center pl-2">
           <a href="/">
-            <img src={logo} alt="Chainproof" className="h-5 w-auto" />
+            <img src={logo} alt="Chainproof" className="h-5 w-auto" style={{ transform: "translateY(2px)" }} />
           </a>
         </div>
 
