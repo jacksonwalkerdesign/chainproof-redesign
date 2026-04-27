@@ -21,7 +21,7 @@ export default function Nav() {
 
   return (
     <div
-      className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4"
+      className="fixed top-6 left-0 right-0 z-[1000] flex justify-center px-4"
       style={{ viewTransitionName: "header-nav" } as React.CSSProperties}
     >
       <nav
