@@ -44,8 +44,6 @@ export default function App() {
       {/* Page content — the only element that slides (8px) and fades on route change */}
       <div
         style={{
-          position: "relative",
-          zIndex: 1,
           viewTransitionName: "page-content",
         } as React.CSSProperties}
       >
