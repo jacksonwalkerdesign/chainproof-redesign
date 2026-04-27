@@ -20,7 +20,7 @@ export default function Footer() {
               <img src={logo} alt="Chainproof" className="h-5 w-auto opacity-70" />
             </a>
           </div>
-          <div className="flex flex-wrap justify-center gap-8 text-sm font-medium">
+          <div className="flex flex-wrap justify-center gap-8 text-xs font-medium">
             {links.map(({ label, href }) => (
               <a key={label} href={href} className="text-gray-400 hover:text-white transition-colors">
                 {label}
@@ -28,7 +28,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="text-sm text-gray-600">
+        <div className="text-xs text-gray-600">
           <p>&copy; {new Date().getFullYear()} Chainproof Insurance Ltd. All rights reserved.</p>
           <p className="mt-1 text-xs opacity-70">
             Chainproof Insurance Ltd is regulated by the Bermuda Monetary Authority.
