@@ -6,11 +6,19 @@ const links = [
   { label: "Products", href: "/#products" },
   { label: "Team", href: "/team" },
   { label: "Careers", href: "/careers" },
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms", href: "#" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export default function Footer() {
+  function handleLegalLink(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    if (href === "/privacy" || href === "/terms") {
+      e.preventDefault();
+      window.scrollTo(0, 0);
+      window.location.assign(href);
+    }
+  }
+
   return (
     <footer className="border-t border-white/[0.06] py-12 px-6 bg-black">
       <div className="container mx-auto max-w-6xl">
@@ -22,7 +30,12 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap justify-center gap-8 text-xs font-medium">
             {links.map(({ label, href }) => (
-              <a key={label} href={href} className="text-gray-400 hover:text-white transition-colors">
+              <a
+                key={label}
+                href={href}
+                onClick={(e) => handleLegalLink(e, href)}
+                className="text-gray-400 hover:text-white transition-colors"
+              >
                 {label}
               </a>
             ))}
