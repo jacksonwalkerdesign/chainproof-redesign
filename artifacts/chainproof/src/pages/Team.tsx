@@ -141,7 +141,7 @@ export default function Team() {
         subtitle="A team of insurance veterans, cryptographers, and protocol engineers building the risk infrastructure Web3 needs."
       />
 
-      <section className="px-4 py-24">
+      <section className="px-4 py-24 page-enter">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {team.map(({ name, role, initials, photo, bio }) => (

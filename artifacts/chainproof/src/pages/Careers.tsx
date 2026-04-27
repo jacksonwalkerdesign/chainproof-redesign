@@ -39,7 +39,7 @@ export default function Careers() {
       />
 
       {/* Values */}
-      <section className="px-4 py-24 max-w-5xl mx-auto">
+      <section className="px-4 py-24 max-w-5xl mx-auto page-enter">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
           {values.map(({ title, body }, i) => (
             <div key={i} className="p-8 rounded-2xl" style={glassCard}>

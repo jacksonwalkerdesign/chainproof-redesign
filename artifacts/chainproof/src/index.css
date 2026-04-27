@@ -19,9 +19,6 @@
     scroll-behavior: smooth;
   }
 
-  main {
-    animation: simpleFadeUp 0.5s ease-out forwards;
-  }
 }
 
 @keyframes simpleFadeUp {
@@ -33,4 +30,8 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.page-enter {
+  animation: simpleFadeUp 0.4s ease-out forwards;
 }

@@ -138,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* Products Section */}
-      <section id="products" className="px-4 pt-16 pb-24 md:pt-20 md:pb-32">
+      <section id="products" className="px-4 pt-16 pb-24 md:pt-20 md:pb-32 page-enter">
         <div className="max-w-5xl mx-auto">
           <div className="mb-20 text-center">
             <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white" style={{ fontFeatureSettings: "'kern' 1" }}>
@@ -193,7 +193,7 @@ export default function Home() {
       </section>
 
       {/* Why Chainproof */}
-      <section className="px-4 pt-16 pb-24 md:pt-20 md:pb-32 bg-black">
+      <section className="px-4 pt-16 pb-24 md:pt-20 md:pb-32 bg-black page-enter">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
             {[
@@ -228,7 +228,7 @@ export default function Home() {
       {/* CTA */}
       <section className="px-4 py-32 md:py-48 border-t border-white/[0.06] text-center relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(0,82,255,0.12) 0%, transparent 60%)" }} />
-        <div className="max-w-2xl mx-auto relative z-10">
+        <div className="max-w-2xl mx-auto relative z-10 page-enter">
           <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6" style={{ fontFeatureSettings: "'kern' 1" }}>
             Secure your protocol today.
           </h2>

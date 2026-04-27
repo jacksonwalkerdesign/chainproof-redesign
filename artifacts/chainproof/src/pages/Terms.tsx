@@ -9,7 +9,7 @@ export default function Terms() {
     <div className="min-h-screen bg-black text-white font-sans flex flex-col selection:bg-white/20">
       <Nav />
 
-      <main className="flex-1 pt-36 pb-24 px-6">
+      <main className="flex-1 pt-36 pb-24 px-6 page-enter">
         <div className="max-w-[800px] mx-auto">
 
           <div className="mb-12">
