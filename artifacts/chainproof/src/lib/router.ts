@@ -2,6 +2,7 @@ export function navigate(href: string): void {
   const doNavigate = () => {
     window.history.pushState({}, "", href);
     window.dispatchEvent(new PopStateEvent("popstate"));
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   if ("startViewTransition" in document) {
