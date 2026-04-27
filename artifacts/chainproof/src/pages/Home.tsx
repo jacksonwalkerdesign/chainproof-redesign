@@ -236,9 +236,9 @@ export default function Home() {
           </p>
           <a
             href="mailto:inquiries@chainproof.co"
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-[#4DDAFF] rounded-full hover:bg-white transition-colors"
+            className="cp-btn cp-btn-cyan inline-flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-[#4DDAFF] rounded-full"
           >
-            Request a quote <ArrowRight className="w-4 h-4" />
+            Request a quote <span className="cp-arrow flex items-center"><ArrowRight className="w-4 h-4" /></span>
           </a>
         </div>
       </section>

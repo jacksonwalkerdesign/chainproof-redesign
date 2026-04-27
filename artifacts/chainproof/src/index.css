@@ -40,6 +40,16 @@
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
 }
 
+/* Cyan CTA buttons – "Request a quote" */
+.cp-btn-cyan {
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow       0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cp-btn-cyan:hover {
+  background-color: #74e4ff;
+  box-shadow: 0 0 20px rgba(125, 211, 252, 0.35);
+}
+
 /* Glass/dark buttons – "Request a conversation" */
 .cp-btn-glass {
   background:          rgba(255, 255, 255, 0.05);

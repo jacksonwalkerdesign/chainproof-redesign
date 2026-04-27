@@ -161,14 +161,14 @@ export default function Products() {
 
                   <a
                     href="mailto:inquiries@chainproof.co"
-                    className={`shrink-0 flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap ${
+                    className={`cp-btn shrink-0 flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full whitespace-nowrap ${
                       featured
-                        ? "bg-[#4DDAFF] text-black hover:bg-white"
-                        : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
+                        ? "cp-btn-cyan bg-[#4DDAFF] text-black"
+                        : "cp-btn-glass text-gray-300 hover:text-white"
                     }`}
                     style={featured ? {} : glassCard}
                   >
-                    Request a quote <ArrowRight className="w-3.5 h-3.5" />
+                    Request a quote <span className="cp-arrow flex items-center"><ArrowRight className="w-3.5 h-3.5" /></span>
                   </a>
                 </div>
 
