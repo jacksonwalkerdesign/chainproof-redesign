@@ -1,7 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
-import { navGlass } from "@/lib/design";
 import { handleLink } from "@/lib/router";
 
 const links = [
@@ -21,12 +20,11 @@ export default function Nav() {
 
   return (
     <div
-      className="fixed top-6 left-0 right-0 z-[1000] flex justify-center px-4"
+      className="nav-glass-wrapper"
       style={{ viewTransitionName: "header-nav" } as React.CSSProperties}
     >
       <nav
-        className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
-        style={navGlass}
+        className="nav-glass-pill flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full"
       >
         <div className="flex items-center pl-2">
           <a href="/" onClick={(e) => handleLink(e, "/")}>

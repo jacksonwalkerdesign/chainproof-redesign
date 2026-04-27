@@ -29,13 +29,13 @@ export default function App() {
 
   return (
     <>
-      {/* Persistent base layer — never transitions, keeps background stable */}
+      {/* Persistent base layer — deep navy gradient so backdrop-filter always has colour to blur through */}
       <div
         aria-hidden="true"
         style={{
           position: "fixed",
           inset: 0,
-          background: "#000",
+          background: "radial-gradient(ellipse 100% 60% at 50% 0%, #0d1b3e 0%, #06101f 55%, #020609 100%)",
           zIndex: 0,
           viewTransitionName: "site-background",
         } as React.CSSProperties}

@@ -157,7 +157,7 @@ function LegalSection({ section }: { section: typeof sections[0] }) {
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-white/20 flex flex-col">
+    <div className="min-h-screen text-white font-sans selection:bg-white/20 flex flex-col">
       <Nav />
       <main className="flex-1 pt-36 pb-24 px-4">
         <div className="max-w-[800px] mx-auto">
