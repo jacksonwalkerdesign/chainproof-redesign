@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import logo from "@/assets/logo.svg";
 import { navGlass } from "@/lib/design";
+import { handleLink } from "@/lib/router";
 
 const links = [
   { label: "Home", href: "/" },
@@ -19,14 +20,22 @@ export default function Nav() {
   const path = getActivePath();
 
   return (
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
+    <div
+      className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4"
+      style={{ viewTransitionName: "header-nav" } as React.CSSProperties}
+    >
       <nav
         className="flex items-center justify-between w-full max-w-4xl px-4 py-3 rounded-full shadow-2xl"
         style={navGlass}
       >
         <div className="flex items-center pl-2">
-          <a href="/">
-            <img src={logo} alt="Chainproof" className="h-5 w-auto" style={{ transform: "translateY(2px)" }} />
+          <a href="/" onClick={(e) => handleLink(e, "/")}>
+            <img
+              src={logo}
+              alt="Chainproof"
+              className="h-5 w-auto"
+              style={{ transform: "translateY(2px)" }}
+            />
           </a>
         </div>
 
@@ -38,6 +47,7 @@ export default function Nav() {
               <a
                 key={label}
                 href={href}
+                onClick={(e) => handleLink(e, href)}
                 className={`text-sm font-medium transition-colors ${
                   isActive ? "text-white" : "text-gray-400 hover:text-white"
                 }`}

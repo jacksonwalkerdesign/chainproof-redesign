@@ -19,3 +19,37 @@
     scroll-behavior: smooth;
   }
 }
+
+/* ============================================================
+   View Transitions
+   ============================================================ */
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Root page cross-fade with directional slide */
+::view-transition-old(root) {
+  animation: 400ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 400ms cubic-bezier(0.4, 0, 0.2, 1) both vt-fade-in;
+}
+
+/* Nav is a persistent shared element — freeze it during transitions */
+::view-transition-old(header-nav),
+::view-transition-new(header-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}

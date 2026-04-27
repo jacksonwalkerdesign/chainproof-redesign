@@ -1,5 +1,6 @@
 import React from "react";
 import logo from "@/assets/logo.svg";
+import { handleLink } from "@/lib/router";
 
 const links = [
   { label: "Home", href: "/" },
@@ -16,13 +17,18 @@ export default function Footer() {
       <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
           <div className="flex items-center">
-            <a href="/">
+            <a href="/" onClick={(e) => handleLink(e, "/")}>
               <img src={logo} alt="Chainproof" className="h-5 w-auto opacity-70" />
             </a>
           </div>
           <div className="flex flex-wrap justify-center gap-8 text-sm font-medium">
             {links.map(({ label, href }) => (
-              <a key={label} href={href} className="text-gray-400 hover:text-white transition-colors">
+              <a
+                key={label}
+                href={href}
+                onClick={(e) => handleLink(e, href)}
+                className="text-gray-400 hover:text-white transition-colors"
+              >
                 {label}
               </a>
             ))}

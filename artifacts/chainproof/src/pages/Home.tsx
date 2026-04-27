@@ -6,6 +6,7 @@ import dotsOverlay from "@/assets/dots.png";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { glassCard, glassCardElevated, GRAIN } from "@/lib/design";
+import { handleLink } from "@/lib/router";
 
 const products = [
   {
@@ -98,6 +99,7 @@ export default function Home() {
           >
             <a
               href="/products"
+              onClick={(e) => handleLink(e, "/products")}
               className="flex items-center gap-2 px-8 py-4 text-sm font-medium text-black bg-white rounded-full hover:bg-gray-100 transition-colors"
             >
               Explore coverage <ArrowRight className="w-4 h-4" />
@@ -154,6 +156,7 @@ export default function Home() {
               <a
                 key={i}
                 href={href}
+                onClick={(e) => handleLink(e, href)}
                 className="group relative p-8 rounded-2xl flex flex-col items-start transition-colors hover:bg-white/[0.02] no-underline"
                 style={featured ? glassCardElevated : glassCard}
               >
