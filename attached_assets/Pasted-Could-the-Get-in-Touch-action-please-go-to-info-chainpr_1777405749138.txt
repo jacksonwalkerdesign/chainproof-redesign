@@ -1,0 +1,65 @@
+Could the 'Get in Touch' action please go to info@chainproof.co 
+
+Team: Please may you remove Leah and Isabelle from the page. 
+Careers: We currently have one open position; I've attached the details. Please also update the application email address to apply@chainproof.co 
+
+Products - I'm fine with the layout but  please replace the content with the following:
+
+Deposit Insurance 
+
+Chainproof’s flagship product provides institutional grade deposit insurance for stablecoin deposits deployed into audited DeFi protocols, protecting principal against onchain smart contract exploit events.
+As a licensed and regulated insurer, we bring traditional insurance discipline, underwriting, reserves, and claims management to the onchain economy.
+
+Coverage is structured as first loss protection, meaning Chainproof absorbs losses directly caused by smart contract exploits before other capital in the stack. Policies are bespoke and written against approved protocols, vaults, and custody arrangements following a formal underwriting process.
+
+COVERED EVENTS
+
+
+Smart contract exploit resulting in theft of deposited assets
+Reentrancy or logic vulnerabilities leading to loss of funds
+Unauthorized extraction of assets from insured protocol contracts
+Permanent loss of access (“frozen funds”) caused by smart contract vulnerabilities
+D&O Insurance
+
+Chainproof provides Directors & Officers (D&O) liability insurance for digital asset companies, protecting directors, officers, and senior executives against claims arising from management decisions, governance failures, and regulatory scrutiny.
+
+Purpose built for Web3 organisations, our policies address the distinct legal and regulatory risks facing protocol teams, foundations, exchanges, and digital asset businesses.
+
+
+Coverage is available on a Primary, Excess, or Side A Difference-in-Conditions (DIC) basis, with institutionalgrade policy structures suitable for complex insurance towers and global risk programmes.
+
+COVERED EVENTS
+
+Claims alleging breach of fiduciary duty, mismanagement, or governance failures
+Regulatory investigations and enforcement actions by financial authorities
+Securities, shareholder, or tokenholder-related claims
+Misrepresentation or disclosure-related allegations
+Defence costs and legal expenses for covered claims
+
+Slashing Insurance 
+Chainproof provides Slashing Insurance for validators and institutional staking providers, offering protection against financial loss resulting from protocol enforced slashing penalties.
+
+Coverage is designed for professional operators and is underwritten based on validator architecture, client diversity, operational controls, and historical performance.
+
+Policies indemnify losses arising from validator operational failures, software issues, or security incidents, providing a structured risk transfer solution for institutional staking activities.
+
+COVERED EVENTS
+
+Slashing penalties resulting from validator misconfiguration or operational error
+Slashing caused by client software bugs or infrastructure failures
+Security incidents leading to slashable validator behaviour
+Double-signing or equivocation events caused by insured system failures
+Crime Insurance
+Digital asset organisations face a distinct profile of crime exposures, from social engineering attacks to insider misuse of private keys. Chainproof provides Excess Crime Insurance for digital asset companies, offering additional protection above established primary insurance programmes.
+
+Coverage is written strictly on an excess basis, attaching above rated and established primary crime policies, and is designed to provide incremental capacity for institutional clients operating in digital asset custody, treasury, and operational environments.
+
+Chainproof applies traditional crime underwriting principles, adapted for digital assets, with specialist expertise in assessing onchain loss events, custody structures, and operational controls.
+
+COVERED EVENTS
+
+Employee theft or dishonest acts involving digital assets
+Social engineering, business email compromise (BEC), and impersonation fraud (subject to sublimits)
+Fraudulent instructions leading to unauthorized transfers
+Computer fraud resulting in unauthorized movement of assets
+Theft or unauthorized extraction of assets from wallets under the Insured’s control
