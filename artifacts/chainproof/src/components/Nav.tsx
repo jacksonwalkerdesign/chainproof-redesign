@@ -50,7 +50,7 @@ export default function Nav() {
 
         <div className="flex items-center pr-1">
           <a
-            href="mailto:inquiries@chainproof.co"
+            href="mailto:info@chainproof.co"
             className="cp-btn cp-btn-white flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-black bg-white rounded-full"
           >
             Get in touch <span className="cp-arrow flex items-center"><ArrowRight className="w-3.5 h-3.5" /></span>

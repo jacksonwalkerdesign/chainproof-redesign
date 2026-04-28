@@ -103,7 +103,7 @@ export default function Home() {
               Explore coverage <span className="cp-arrow flex items-center"><ArrowRight className="w-4 h-4" /></span>
             </a>
             <a
-              href="mailto:inquiries@chainproof.co"
+              href="mailto:info@chainproof.co"
               className="cp-btn cp-btn-glass flex items-center gap-2 px-8 py-4 text-sm font-medium text-white rounded-full"
             >
               Request a conversation <span className="cp-arrow flex items-center"><ArrowRight className="w-4 h-4" /></span>

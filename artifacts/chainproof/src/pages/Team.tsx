@@ -11,9 +11,6 @@ import kacperBak from "@/assets/team/kacper-bak.png";
 import krishnaSriram from "@/assets/team/krishna-sriram.png";
 import tylerKraus from "@/assets/team/tyler-kraus.png";
 import benjaminSmith from "@/assets/team/benjamin-smith.png";
-import leahWills from "@/assets/team/leah-wills.png";
-import isabelleFichtl from "@/assets/team/isabelle-fichtl.png";
-
 const team = [
   {
     name: "Don Ho",
@@ -63,20 +60,6 @@ const team = [
     initials: "BS",
     photo: benjaminSmith,
     bio: "Leads underwriting strategy and policy structuring for Chainproof's full suite of digital asset insurance products.",
-  },
-  {
-    name: "Leah Wills Pocrnich, MBA",
-    role: "Chief of Staff",
-    initials: "LP",
-    photo: leahWills,
-    bio: "Coordinates cross-functional operations and executive priorities, ensuring disciplined execution across the organization.",
-  },
-  {
-    name: "Isabelle Fichtl",
-    role: "Operations Specialist",
-    initials: "IF",
-    photo: isabelleFichtl,
-    bio: "Supports day-to-day operations and client-facing processes, maintaining Chainproof's high standards for institutional service.",
   },
 ];
 
