@@ -230,10 +230,10 @@ export default function Home() {
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(0,82,255,0.12) 0%, transparent 60%)" }} />
         <div className="max-w-2xl mx-auto relative z-10">
           <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6" style={{ fontFeatureSettings: "'kern' 1" }}>
-            Secure your protocol today.
+            Protect your onchain capital today
           </h2>
           <p className="text-xl text-gray-400 mb-12">
-            Bespoke coverage structured around your specific risk profile and balance sheet.
+            Bespoke insurance solutions structured around your digital asset exposure, risk profile, and operational environment.
           </p>
           <a
             href="mailto:inquiries@chainproof.co"
